@@ -963,56 +963,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function playClickSound(frequency, duration) {
-        if (mainMute || !audioCtx) return;
-        
-        try {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            
-            osc.type = 'sine';
-            // Sweep sweep down instantly to represent crisp clicking
-            osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(frequency * 0.35, audioCtx.currentTime + duration);
-
-            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-
-            osc.connect(gain);
-            gain.connect(audioAnalyzer);
-            
-            osc.start(0);
-            osc.stop(audioCtx.currentTime + duration);
-        } catch (e) {}
+        // Synthesized sounds removed. Only pure video-extracted audio plays.
     }
 
     function playScrubSound() {
-        if (mainMute || !audioCtx) return;
-        // Granular haptic clicks
-        playClickSound(850 + Math.random() * 250, 0.012);
+        // Synthesized sounds removed. Only pure video-extracted audio plays.
     }
 
     function playGlitchSound() {
-        if (mainMute || !audioCtx) return;
-        
-        try {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(140, audioCtx.currentTime);
-            osc.frequency.linearRampToValueAtTime(550, audioCtx.currentTime + 0.15);
-            osc.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.3);
-
-            gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
-            gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
-
-            osc.connect(gain);
-            gain.connect(audioAnalyzer);
-
-            osc.start(0);
-            osc.stop(audioCtx.currentTime + 0.3);
-        } catch(e) {}
+        // Synthesized sounds removed. Only pure video-extracted audio plays.
     }
 
     // Toggle sound action
