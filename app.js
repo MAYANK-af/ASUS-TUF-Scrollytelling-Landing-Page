@@ -1185,28 +1185,66 @@ document.addEventListener('DOMContentLoaded', () => {
             gpu: "NVIDIA® GeForce RTX™ 4070 Laptop GPU (140W max TGP)",
             res: "2.5K WQXGA (2560x1600) / ULTRA Ray Tracing preset",
             dlss: "DLSS 3.5 ACTIVE", rayrecon: "ENABLED", framegen: "ACTIVE",
-            thermals: "48 CFM Arc Flow Fans / Vapor Chamber 8-Pipe cooling"
+            thermals: "48 CFM Arc Flow Fans / Vapor Chamber 8-Pipe cooling",
+            title: "Cyberpunk 2077",
+            image: "cyberpunk.jpg",
+            tag: "DLSS 3.5 / RTX ON",
+            color: "#FFD700"
         },
-        alanwake: {
-            fps: 88, maxFps: 120,
+        gow: {
+            fps: 142, maxFps: 180,
             gpu: "NVIDIA® GeForce RTX™ 4070 Laptop GPU (140W max TGP)",
-            res: "2.5K WQXGA (2560x1600) / Path Tracing preset",
-            dlss: "DLSS 3.5 ACTIVE", rayrecon: "ENABLED", framegen: "ACTIVE",
-            thermals: "52 CFM Airflow / liquid metal core 100% capacity"
+            res: "2.5K WQXGA (2560x1600) / MAX preset",
+            dlss: "DLSS ACTIVE (QUALITY)", rayrecon: "ENABLED (REFLEX)", framegen: "ACTIVE",
+            thermals: "44 CFM / CPU Temp 64°C Optimal",
+            title: "God of War Ragnarok",
+            image: "gow.jpg",
+            tag: "HIGH FPS PRESET",
+            color: "#00E5FF"
         },
-        valorant: {
-            fps: 395, maxFps: 450,
-            gpu: "NVIDIA® GeForce RTX™ 4070 Laptop GPU (95W TGP active)",
-            res: "2.5K WQXGA (2560x1600) / COMPETITIVE Max preset",
-            dlss: "DISABLED (NOT REQUIRED)", rayrecon: "OFF", framegen: "OFF",
-            thermals: "28 CFM Airflow / CPU Temp 62°C Nominal"
+        eldenring: {
+            fps: 120, maxFps: 120,
+            gpu: "NVIDIA® GeForce RTX™ 4070 Laptop GPU (140W max TGP)",
+            res: "2.5K WQXGA (2560x1600) / MAXIMUM preset",
+            dlss: "DISABLED (NATIVE RES)", rayrecon: "ENABLED (RAY TRACING)", framegen: "OFF",
+            thermals: "40 CFM / CPU Temp 61°C Ice-Cold",
+            title: "Elden Ring",
+            image: "elden_ring.png",
+            tag: "RAY TRACING MAX",
+            color: "#FFD700"
         },
-        cs2: {
-            fps: 312, maxFps: 400,
-            gpu: "NVIDIA® GeForce RTX™ 4070 Laptop GPU (110W TGP active)",
-            res: "2.5K WQXGA (2560x1600) / COMPETITIVE Max preset",
-            dlss: "DISABLED (NOT REQUIRED)", rayrecon: "OFF", framegen: "OFF",
-            thermals: "32 CFM Airflow / CPU Temp 66°C Nominal"
+        spiderman: {
+            fps: 135, maxFps: 160,
+            gpu: "NVIDIA® GeForce RTX™ 4070 Laptop GPU (140W max TGP)",
+            res: "2.5K WQXGA (2560x1600) / VERY HIGH preset",
+            dlss: "DLSS ACTIVE (SUPER RES)", rayrecon: "ENABLED (RAY TRACING)", framegen: "ACTIVE",
+            thermals: "46 CFM / CPU Temp 65°C Stable",
+            title: "Marvel's Spider-Man 2",
+            image: "_MarvelsSpiderManIISS2.avif",
+            tag: "RAY TRACING ON",
+            color: "#FF1744"
+        },
+        mw3: {
+            fps: 188, maxFps: 240,
+            gpu: "NVIDIA® GeForce RTX™ 4070 Laptop GPU (140W max TGP)",
+            res: "2.5K WQXGA (2560x1600) / EXTREME preset",
+            dlss: "DLSS ACTIVE (PERFORMANCE)", rayrecon: "ENABLED (REFLEX STATE)", framegen: "ACTIVE",
+            thermals: "52 CFM / CPU Temp 68°C Full Intakes",
+            title: "Call of Duty MW3",
+            image: "mw3.jpg",
+            tag: "240Hz EXTREME",
+            color: "#FF8F00"
+        },
+        wukong: {
+            fps: 96, maxFps: 120,
+            gpu: "NVIDIA® GeForce RTX™ 4070 Laptop GPU (140W max TGP)",
+            res: "2.5K WQXGA (2560x1600) / CINEMATIC preset",
+            dlss: "DLSS ACTIVE (SUPER RES)", rayrecon: "ENABLED (PATH TRACING)", framegen: "ACTIVE",
+            thermals: "50 CFM / CPU Temp 67°C Vapor Chamber Max",
+            title: "Black Myth: Wukong",
+            image: "wukong.jpg",
+            tag: "PATH TRACING MAX",
+            color: "#78BE20"
         }
     };
 
@@ -1219,6 +1257,30 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!stats) return;
 
         appendHudConsoleLog(`[BENCHMARK] LAUNCHING SPEEDOMETER TELEMETRY FOR: ${gameKey.toUpperCase()}`);
+
+        // Update Cinematic Game Preview Card with a smooth scale-fade transition
+        const previewCard = document.getElementById('game-preview-card');
+        const previewImg = document.getElementById('game-preview-img');
+        const previewTitle = document.getElementById('game-preview-title');
+        const previewTag = document.getElementById('game-preview-tag');
+
+        if (previewCard && previewImg && previewTitle && previewTag) {
+            previewCard.classList.add('transitioning');
+            
+            setTimeout(() => {
+                previewImg.src = stats.image;
+                previewImg.alt = stats.title;
+                previewTitle.textContent = stats.title;
+                previewTag.textContent = stats.tag;
+                
+                // Customize overlay tag glow color dynamically to match game aesthetics
+                previewTag.style.borderColor = stats.color;
+                previewTag.style.color = stats.color;
+                previewTag.style.boxShadow = `0 0 10px ${stats.color}33`;
+                
+                previewCard.classList.remove('transitioning');
+            }, 180); // Swap mid-transition
+        }
         
         // Heavy sonar swept tone on launch
         playClickSound(220, 0.45);

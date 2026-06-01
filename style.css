@@ -864,6 +864,15 @@ html, body {
         grid-template-columns: 1fr;
         gap: 1.5rem;
     }
+    
+    .benchmark-container-grid {
+        grid-template-columns: 180px 1fr;
+        gap: 2rem;
+    }
+    
+    .benchmark-preview-area {
+        display: none;
+    }
 }
 
 @media (max-width: 640px) {
@@ -1651,14 +1660,95 @@ body.theme-cyan {
 /* 3. Game Benchmark Gauge Circular dials */
 .benchmark-container-grid {
     display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 3.5rem;
+    grid-template-columns: 180px 240px 1fr;
+    gap: 2.5rem;
     align-items: center;
 }
 
 .benchmark-gauge-area {
     display: flex;
     justify-content: center;
+}
+
+.benchmark-preview-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-preview-card {
+    position: relative;
+    width: 240px;
+    height: 180px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #050505;
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.02);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.game-preview-card:hover {
+    border-color: rgba(var(--color-accent-rgb), 0.35);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(var(--color-accent-rgb), 0.08);
+    transform: translateY(-2px);
+}
+
+.game-preview-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8) contrast(1.05);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.game-preview-card.transitioning img {
+    opacity: 0.1;
+    transform: scale(1.04);
+}
+
+.game-preview-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.30) 50%, rgba(0, 0, 0, 0) 100%);
+    padding: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.game-preview-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.game-preview-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: var(--font-primary);
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.game-preview-tag {
+    font-size: 0.52rem;
+    font-weight: 800;
+    font-family: monospace;
+    letter-spacing: 0.15em;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 4px;
+    background: rgba(3, 3, 3, 0.8);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 10px rgba(var(--color-accent-rgb), 0.15);
 }
 
 .speedo-wrapper {
@@ -1816,6 +1906,9 @@ body.theme-cyan {
     .benchmark-container-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
+    }
+    .benchmark-preview-area {
+        display: none;
     }
     .bench-spec-line-row {
         flex-direction: column;
