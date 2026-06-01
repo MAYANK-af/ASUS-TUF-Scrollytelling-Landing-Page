@@ -202,8 +202,17 @@ document.addEventListener('DOMContentLoaded', () => {
             // Cropped source is wider than canvas
             renderWidth = width;
             renderHeight = width / imageRatio;
+
+            // Apply a premium visual zoom on portrait viewports (e.g. mobile phones in portrait)
+            // to beautifully fill the tall screen space and make the product look prominent.
+            if (height > width || window.innerWidth < 768) {
+                const zoomFactor = 1.50;
+                renderWidth *= zoomFactor;
+                renderHeight *= zoomFactor;
+            }
+
             // Shift the product horizontally to clear space for active narrative cards
-            renderX = - (width * shift);
+            renderX = ((width - renderWidth) / 2) - (width * shift);
             renderY = (height - renderHeight) / 2;
         } else {
             // Cropped source is taller than canvas
