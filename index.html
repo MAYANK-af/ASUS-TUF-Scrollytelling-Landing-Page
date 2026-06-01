@@ -45,48 +45,6 @@
     <!-- SECTION 1: FIXED CANVAS SCROLLYTELLING CONTAINER -->
     <main class="scrolly-container" id="overview">
         <div class="sticky-canvas-wrapper">
-            <!-- Technical HUD Dashboard Panel Overlay -->
-            <div class="hud-dashboard">
-                <!-- Left Side HUD: Diagnostic Console Log -->
-                <div class="hud-panel panel-left">
-                    <div class="hud-header">TUF_DIAGNOSTICS</div>
-                    <div class="hud-log-container" id="hud-console-log">
-                        <div class="hud-log-line">[SYS] INITIALIZING ORBITAL COMPONENT REVEAL...</div>
-                        <div class="hud-log-line">[SYS] ALL ENGINES NOMINAL. READY FOR DESCENT.</div>
-                    </div>
-                </div>
-
-                <!-- Right Side HUD: Telemetry Graphs -->
-                <div class="hud-panel panel-right">
-                    <div class="hud-header">CORE_TELEMETRY</div>
-                    <div class="hud-stats-widget">
-                        <div class="stats-label">GPU TEMPERATURE</div>
-                        <div class="stats-value-row">
-                            <span class="stats-value" id="hud-gpu-temp">48°C</span>
-                            <div class="stats-bar-bg"><div class="stats-bar-fill fill-green" id="hud-gpu-bar" style="width: 48%;"></div></div>
-                        </div>
-                    </div>
-                    <div class="hud-stats-widget">
-                        <div class="stats-label">ARC FLOW FAN SPEED</div>
-                        <div class="stats-value-row">
-                            <span class="stats-value" id="hud-fan-speed">1200 RPM</span>
-                            <div class="stats-bar-bg"><div class="stats-bar-fill fill-yellow" id="hud-fan-bar" style="width: 25%;"></div></div>
-                        </div>
-                    </div>
-                    <div class="hud-stats-widget">
-                        <div class="stats-label">MILITARY CORE STATE</div>
-                        <span class="stats-status" id="hud-sys-state">NOMINAL</span>
-                    </div>
-                    <div class="hud-stats-widget">
-                        <div class="stats-label">HUD SYSTEM COLOR</div>
-                        <div class="hud-theme-switcher">
-                            <button class="theme-btn active" data-theme="yellow" style="background-color: #FFD700;" title="TUF Tactical Yellow"></button>
-                            <button class="theme-btn" data-theme="green" style="background-color: #78BE20;" title="Stealth Military Green"></button>
-                            <button class="theme-btn" data-theme="cyan" style="background-color: #00E5FF;" title="Cyberspace Cyan"></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
             <!-- Tactical Corner HUD Crosshair Indicators -->
             <div class="hud-crosshair top-left">
@@ -650,6 +608,6 @@
     <audio id="audio-speakers" src="speakers_disassembly.mp4" loop preload="auto"></audio>
 
     <!-- Premium Scrollytelling Engine Javascript -->
-    <script src="app.js?v=3.2.1"></script>
+    <script src="app.js?v=3.2.2"></script>
 </body>
 </html>

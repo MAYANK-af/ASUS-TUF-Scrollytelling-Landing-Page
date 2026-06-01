@@ -277,9 +277,9 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (progress <= 0.45) {
                 targetShiftRatio = -0.14; // Slide right (Engineering text is on the left)
             } else if (progress <= 0.70) {
-                targetShiftRatio = 0.18; // Slide left (Cooling text is on the right)
+                targetShiftRatio = 0.14; // Slide left (Cooling text is on the right)
             } else if (progress <= 0.85) {
-                targetShiftRatio = -0.18; // Slide right (Performance text is on the left)
+                targetShiftRatio = -0.14; // Slide right (Performance text is on the left)
             } else {
                 targetShiftRatio = 0; // Centered for Outro/Reassembly
             }
@@ -1266,13 +1266,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (bgActive && bgNext) {
             // Load the next background image into the hidden next layer
             bgNext.style.backgroundImage = `url('${stats.image}')`;
-            bgNext.style.opacity = '0.22'; // Smoothly fade next layer to optimal legibility opacity
+            bgNext.style.opacity = '0.45'; // Smoothly fade next layer to optimal legibility opacity
             bgActive.style.opacity = '0'; // Smoothly fade active layer to transparent
             
             // Swap layer roles instantly after the transition resolves (800ms)
             setTimeout(() => {
                 bgActive.style.backgroundImage = `url('${stats.image}')`;
-                bgActive.style.opacity = '0.22';
+                bgActive.style.opacity = '0.45';
                 bgNext.style.opacity = '0';
             }, 800);
         }

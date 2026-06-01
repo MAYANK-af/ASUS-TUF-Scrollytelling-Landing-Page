@@ -375,7 +375,7 @@ html, body {
 /* Left Layout aligned text */
 .narrative-block.layout-left {
     align-items: flex-start;
-    left: 20rem;
+    left: 8rem;
     max-width: 480px;
     text-align: left;
 }
@@ -384,7 +384,7 @@ html, body {
 .narrative-block.layout-right {
     align-items: flex-start;
     left: auto;
-    right: 20rem;
+    right: 8rem;
     max-width: 480px;
     text-align: left;
 }
@@ -1691,7 +1691,7 @@ body.theme-cyan {
 }
 
 .benchmark-bg-layer.bg-active {
-    opacity: 0.22; /* High legibility dimming ratio */
+    opacity: 0.45; /* Vivid legibility ratio */
 }
 
 .benchmark-glass-overlay {
