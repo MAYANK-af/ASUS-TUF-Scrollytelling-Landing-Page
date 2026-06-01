@@ -469,81 +469,75 @@
 
             <!-- High-Fidelity Tactical Game Benchmark Speedometer Dashboard -->
             <div class="specs-table-card benchmark-card" style="margin-bottom: 6rem;">
-                <p class="section-category" style="margin-bottom: 0.2rem;">Telemetry Validation</p>
-                <h3 class="table-title" style="margin-bottom: 1.5rem; font-size: 1.8rem;">Tactical Game Benchmarks</h3>
-                
-                <div class="benchmark-container-grid">
+                <!-- Seamless cinematic cross-fading background layers -->
+                <div class="benchmark-bg-layer bg-active" id="bench-bg-active" style="background-image: url('cyberpunk.jpg');"></div>
+                <div class="benchmark-bg-layer bg-next" id="bench-bg-next"></div>
+                <div class="benchmark-glass-overlay"></div>
+
+                <div class="benchmark-content-wrapper">
+                    <p class="section-category" style="margin-bottom: 0.2rem;">Telemetry Validation</p>
+                    <h3 class="table-title" style="margin-bottom: 1.5rem; font-size: 1.8rem;">Tactical Game Benchmarks</h3>
                     
-                    <!-- Left Side: Custom Speedometer Circular Gauge -->
-                    <div class="benchmark-gauge-area">
-                        <div class="speedo-wrapper">
-                            <svg class="speedo-svg" viewBox="0 0 200 200">
-                                <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="10"/>
-                                <circle id="gauge-arc" cx="100" cy="100" r="85" fill="none" stroke="var(--color-accent)" stroke-dasharray="534" stroke-dashoffset="360" stroke-width="6" stroke-linecap="round" style="transform: rotate(135deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.8s;"/>
-                                <line id="gauge-needle" x1="100" y1="100" x2="100" y2="30" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" style="transform: rotate(-90deg); transform-origin: 50% 50%; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);"/>
-                                <circle cx="100" cy="100" r="8" fill="#111" stroke="#FFF" stroke-width="2"/>
-                            </svg>
-                            <div class="speedo-text-block">
-                                <span class="speedo-fps-val" id="bench-fps">120</span>
-                                <span class="speedo-fps-lbl">FPS</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Middle: Cinematic Game Preview Card Showcase -->
-                    <div class="benchmark-preview-area">
-                        <div class="game-preview-card" id="game-preview-card">
-                            <img id="game-preview-img" src="cyberpunk.jpg" alt="Cyberpunk 2077">
-                            <div class="game-preview-overlay">
-                                <div class="game-preview-info">
-                                    <div class="game-preview-title" id="game-preview-title">Cyberpunk 2077</div>
-                                </div>
-                                <div class="game-preview-tag" id="game-preview-tag" style="border-color: #FFD700; color: #FFD700; box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);">DLSS 3.5 / RTX ON</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right Side: Game selections and live benchmark outputs -->
-                    <div class="benchmark-stats-area">
-                        <div class="game-presets-row">
-                            <button class="game-btn active" data-game="cyberpunk">Cyberpunk 2077</button>
-                            <button class="game-btn" data-game="gow">God of War Ragnarok</button>
-                            <button class="game-btn" data-game="eldenring">Elden Ring</button>
-                            <button class="game-btn" data-game="spiderman">Spider-Man 2</button>
-                            <button class="game-btn" data-game="mw3">Call of Duty MW3</button>
-                            <button class="game-btn" data-game="wukong">Black Myth: Wukong</button>
-                        </div>
+                    <div class="benchmark-container-grid">
                         
-                        <div class="benchmark-specs-panel">
-                            <div class="bench-spec-line">
-                                <span class="stats-label">ACTIVE GRAPHICS ENGINE</span>
-                                <span class="bench-value" id="bench-gpu-name">NVIDIA® GeForce RTX™ 4070 Laptop GPU</span>
-                            </div>
-                            <div class="bench-spec-line">
-                                <span class="stats-label">RESOLUTION & QUALITY</span>
-                                <span class="bench-value" id="bench-res">2.5K WQXGA (2560x1600) / ULTRA Preset</span>
-                            </div>
-                            <div class="bench-spec-line-row">
-                                <div class="bench-spec-subcell">
-                                    <span class="stats-label">DLSS SUPER RESOLUTION</span>
-                                    <span class="bench-status-badge active" id="bench-dlss">DLSS ACTIVE</span>
+                        <!-- Left Side: Custom Speedometer Circular Gauge -->
+                        <div class="benchmark-gauge-area">
+                            <div class="speedo-wrapper">
+                                <svg class="speedo-svg" viewBox="0 0 200 200">
+                                    <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="10"/>
+                                    <circle id="gauge-arc" cx="100" cy="100" r="85" fill="none" stroke="var(--color-accent)" stroke-dasharray="534" stroke-dashoffset="360" stroke-width="6" stroke-linecap="round" style="transform: rotate(135deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.8s;"/>
+                                    <line id="gauge-needle" x1="100" y1="100" x2="100" y2="30" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" style="transform: rotate(-90deg); transform-origin: 50% 50%; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);"/>
+                                    <circle cx="100" cy="100" r="8" fill="#111" stroke="#FFF" stroke-width="2"/>
+                                </svg>
+                                <div class="speedo-text-block">
+                                    <span class="speedo-fps-val" id="bench-fps">120</span>
+                                    <span class="speedo-fps-lbl">FPS</span>
                                 </div>
-                                <div class="bench-spec-subcell">
-                                    <span class="stats-label">NVIDIA DLSS 3.5 RAY RECONSTRUCTION</span>
-                                    <span class="bench-status-badge active" id="bench-rayrecon">ENABLED</span>
-                                </div>
-                                <div class="bench-spec-subcell">
-                                    <span class="stats-label">AI FRAME GENERATION</span>
-                                    <span class="bench-status-badge active" id="bench-framegen">ACTIVE</span>
-                                </div>
-                            </div>
-                            <div class="bench-spec-line">
-                                <span class="stats-label">MILITARY THERMAL EFFICIENCY</span>
-                                <span class="bench-value" id="bench-thermals">48 CFM Airflow / Liquid Metal Optimized VRM</span>
                             </div>
                         </div>
-                    </div>
 
+                        <!-- Right Side: Game selections and live benchmark outputs -->
+                        <div class="benchmark-stats-area">
+                            <div class="game-presets-row">
+                                <button class="game-btn active" data-game="cyberpunk">Cyberpunk 2077</button>
+                                <button class="game-btn" data-game="gow">God of War Ragnarok</button>
+                                <button class="game-btn" data-game="eldenring">Elden Ring</button>
+                                <button class="game-btn" data-game="spiderman">Spider-Man 2</button>
+                                <button class="game-btn" data-game="mw3">Call of Duty MW3</button>
+                                <button class="game-btn" data-game="wukong">Black Myth: Wukong</button>
+                            </div>
+                            
+                            <div class="benchmark-specs-panel">
+                                <div class="bench-spec-line">
+                                    <span class="stats-label">ACTIVE GRAPHICS ENGINE</span>
+                                    <span class="bench-value" id="bench-gpu-name">NVIDIA® GeForce RTX™ 4070 Laptop GPU</span>
+                                </div>
+                                <div class="bench-spec-line">
+                                    <span class="stats-label">RESOLUTION & QUALITY</span>
+                                    <span class="bench-value" id="bench-res">2.5K WQXGA (2560x1600) / ULTRA Preset</span>
+                                </div>
+                                <div class="bench-spec-line-row">
+                                    <div class="bench-spec-subcell">
+                                        <span class="stats-label">DLSS SUPER RESOLUTION</span>
+                                        <span class="bench-status-badge active" id="bench-dlss">DLSS ACTIVE</span>
+                                    </div>
+                                    <div class="bench-spec-subcell">
+                                        <span class="stats-label">NVIDIA DLSS 3.5 RAY RECONSTRUCTION</span>
+                                        <span class="bench-status-badge active" id="bench-rayrecon">ENABLED</span>
+                                    </div>
+                                    <div class="bench-spec-subcell">
+                                        <span class="stats-label">AI FRAME GENERATION</span>
+                                        <span class="bench-status-badge active" id="bench-framegen">ACTIVE</span>
+                                    </div>
+                                </div>
+                                <div class="bench-spec-line">
+                                    <span class="stats-label">MILITARY THERMAL EFFICIENCY</span>
+                                    <span class="bench-value" id="bench-thermals">48 CFM Airflow / Liquid Metal Optimized VRM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
             </div>
 
@@ -656,6 +650,6 @@
     <audio id="audio-speakers" src="speakers_disassembly.mp4" loop preload="auto"></audio>
 
     <!-- Premium Scrollytelling Engine Javascript -->
-    <script src="app.js?v=3.2.0"></script>
+    <script src="app.js?v=3.2.1"></script>
 </body>
 </html>

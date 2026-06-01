@@ -1258,28 +1258,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
         appendHudConsoleLog(`[BENCHMARK] LAUNCHING SPEEDOMETER TELEMETRY FOR: ${gameKey.toUpperCase()}`);
 
-        // Update Cinematic Game Preview Card with a smooth scale-fade transition
-        const previewCard = document.getElementById('game-preview-card');
-        const previewImg = document.getElementById('game-preview-img');
-        const previewTitle = document.getElementById('game-preview-title');
-        const previewTag = document.getElementById('game-preview-tag');
+        // Dynamic full-bleed cross-fade backdrop transition
+        const bgActive = document.getElementById('bench-bg-active');
+        const bgNext = document.getElementById('bench-bg-next');
+        const benchmarkCardElement = document.querySelector('.benchmark-card');
 
-        if (previewCard && previewImg && previewTitle && previewTag) {
-            previewCard.classList.add('transitioning');
+        if (bgActive && bgNext) {
+            // Load the next background image into the hidden next layer
+            bgNext.style.backgroundImage = `url('${stats.image}')`;
+            bgNext.style.opacity = '0.22'; // Smoothly fade next layer to optimal legibility opacity
+            bgActive.style.opacity = '0'; // Smoothly fade active layer to transparent
             
+            // Swap layer roles instantly after the transition resolves (800ms)
             setTimeout(() => {
-                previewImg.src = stats.image;
-                previewImg.alt = stats.title;
-                previewTitle.textContent = stats.title;
-                previewTag.textContent = stats.tag;
-                
-                // Customize overlay tag glow color dynamically to match game aesthetics
-                previewTag.style.borderColor = stats.color;
-                previewTag.style.color = stats.color;
-                previewTag.style.boxShadow = `0 0 10px ${stats.color}33`;
-                
-                previewCard.classList.remove('transitioning');
-            }, 180); // Swap mid-transition
+                bgActive.style.backgroundImage = `url('${stats.image}')`;
+                bgActive.style.opacity = '0.22';
+                bgNext.style.opacity = '0';
+            }, 800);
+        }
+
+        // Dynamically transition the entire benchmark card's outline border and shadow glow
+        if (benchmarkCardElement) {
+            benchmarkCardElement.style.borderColor = `${stats.color}26`; // 15% opacity accent border
+            benchmarkCardElement.style.boxShadow = `0 30px 60px rgba(0, 0, 0, 0.9), 0 0 40px ${stats.color}05`; // Subtle neon aura
         }
         
         // Heavy sonar swept tone on launch
