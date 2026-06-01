@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Apply a premium visual zoom on portrait viewports (e.g. mobile phones in portrait)
             // to beautifully fill the tall screen space and make the product look prominent.
             if (height > width || window.innerWidth < 768) {
-                const zoomFactor = 1.50;
+                const zoomFactor = 1.65;
                 renderWidth *= zoomFactor;
                 renderHeight *= zoomFactor;
             }

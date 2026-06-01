@@ -1945,6 +1945,133 @@ body.theme-cyan {
     }
 }
 
+/* =========================================================================
+   14. PORTRAIT HUD DIAGNOSTIC LETTERBOX FILLERS
+   ========================================================================= */
+.hud-bracket-top {
+    position: absolute;
+    top: 6rem;
+    left: 4rem;
+    right: 4rem;
+    height: 30px;
+    border-top: 1px solid rgba(255, 215, 0, 0.12);
+    border-left: 1px solid rgba(255, 215, 0, 0.12);
+    border-right: 1px solid rgba(255, 215, 0, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.2rem;
+    font-family: 'Inter', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: rgba(255, 215, 0, 0.35);
+    letter-spacing: 0.2em;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+    z-index: 2;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.hud-bracket-bottom {
+    position: absolute;
+    bottom: 6rem;
+    left: 4rem;
+    right: 4rem;
+    height: 30px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.12);
+    border-left: 1px solid rgba(255, 215, 0, 0.12);
+    border-right: 1px solid rgba(255, 215, 0, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.2rem;
+    font-family: 'Inter', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: rgba(255, 215, 0, 0.35);
+    letter-spacing: 0.2em;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+    z-index: 2;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.hud-bracket-top::before { content: 'TUF_SYSTEM_MATRIX_v3.2'; }
+.hud-bracket-top::after { content: 'SYS_CALIB // 120HZ'; }
+.hud-bracket-bottom::before { content: 'LATENCY_LOCK: 1.2MS'; }
+.hud-bracket-bottom::after { content: 'GRID_SECTOR: 0x9F'; }
+
+.hud-side-ticks-left {
+    position: absolute;
+    left: 2rem;
+    top: 20%;
+    bottom: 20%;
+    width: 8px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0.3;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hud-side-ticks-right {
+    position: absolute;
+    right: 2rem;
+    top: 20%;
+    bottom: 20%;
+    width: 8px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0.3;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hud-side-ticks-left::before, .hud-side-ticks-left::after,
+.hud-side-ticks-right::before, .hud-side-ticks-right::after {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.hud-side-ticks-left span, .hud-side-ticks-right span {
+    display: block;
+    width: 4px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 640px) {
+    .hud-bracket-top {
+        top: 4.5rem;
+        left: 1.5rem;
+        right: 1.5rem;
+        font-size: 0.52rem;
+        padding: 0 0.5rem;
+    }
+    .hud-bracket-bottom {
+        bottom: 4.5rem;
+        left: 1.5rem;
+        right: 1.5rem;
+        font-size: 0.52rem;
+        padding: 0 0.5rem;
+    }
+    .hud-bracket-top::before { content: 'TUF_SYS'; }
+    .hud-bracket-top::after { content: '120HZ'; }
+    .hud-bracket-bottom::before { content: 'LATENCY: 1.2MS'; }
+    .hud-bracket-bottom::after { content: 'SECTOR: 9F'; }
+    
+    .hud-side-ticks-left, .hud-side-ticks-right {
+        display: none;
+    }
+}
+
 
 
 
