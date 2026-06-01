@@ -260,11 +260,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // -------------------------------------------------------------------------
     const scrollyContainer = document.getElementById('overview');
     const beats = [
-        { id: 'beat-intro', start: 0, end: 0.15, nav: 'nav-item-overview' },
-        { id: 'beat-engineering', start: 0.15, end: 0.45, nav: 'nav-item-engineering' },
-        { id: 'beat-cooling', start: 0.45, end: 0.70, nav: 'nav-item-cooling' },
-        { id: 'beat-performance', start: 0.70, end: 0.94, nav: 'nav-item-performance' },
-        { id: 'beat-reassembly', start: 0.94, end: 1.0, nav: 'nav-item-overview' }
+        { id: 'beat-intro', start: 0, end: 0.08, nav: 'nav-item-overview' },
+        { id: 'beat-engineering', start: 0.08, end: 0.40, nav: 'nav-item-engineering' },
+        { id: 'beat-cooling', start: 0.40, end: 0.68, nav: 'nav-item-cooling' },
+        { id: 'beat-performance', start: 0.68, end: 0.92, nav: 'nav-item-performance' },
+        { id: 'beat-reassembly', start: 0.92, end: 1.0, nav: 'nav-item-overview' }
     ];
 
     const navbar = document.getElementById('main-navbar');
@@ -281,26 +281,26 @@ document.addEventListener('DOMContentLoaded', () => {
         // Calculate dynamic target shift ratio based on scroll progress to glide the laptop away from active text cards
         // on desktop screens (> 1024px)
         if (window.innerWidth > 1024) {
-            if (progress <= 0.15) {
+            if (progress <= 0.08) {
                 targetShiftRatio = 0; // Centered for Intro
-            } else if (progress <= 0.45) {
+            } else if (progress <= 0.40) {
                 targetShiftRatio = -0.14; // Slide right (Engineering text is on the left)
-            } else if (progress <= 0.70) {
+            } else if (progress <= 0.68) {
                 targetShiftRatio = 0.14; // Slide left (Cooling text is on the right)
-            } else if (progress <= 0.94) {
+            } else if (progress <= 0.92) {
                 targetShiftRatio = -0.14; // Slide right (Performance text is on the left)
             } else {
                 targetShiftRatio = 0; // Centered for Outro/Reassembly
             }
         } else if (window.innerWidth > 768) {
             // Smaller shift on medium screens/tablets
-            if (progress <= 0.15) {
+            if (progress <= 0.08) {
                 targetShiftRatio = 0;
-            } else if (progress <= 0.45) {
+            } else if (progress <= 0.40) {
                 targetShiftRatio = -0.06;
-            } else if (progress <= 0.70) {
+            } else if (progress <= 0.68) {
                 targetShiftRatio = 0.08;
-            } else if (progress <= 0.94) {
+            } else if (progress <= 0.92) {
                 targetShiftRatio = -0.08;
             } else {
                 targetShiftRatio = 0;
@@ -311,20 +311,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // A. Calculate target frame index
         // Frame Index maps as follows:
-        // - 0% to 15%: Start assembled (Frame index 1)
-        // - 15% to 45%: Disassembles (Frame index 1 to 120)
-        // - 45% to 85%: Exploded diagram hold (Frame index 120)
-        // - 85% to 94%: Graceful reassembly (Frame index 120 back to 1)
-        // - 94% to 100%: Fully assembled showcase (Frame index 1)
-        if (progress <= 0.15) {
+        // - 0% to 8%: Start assembled (Frame index 1)
+        // - 8% to 40%: Disassembles (Frame index 1 to 120)
+        // - 40% to 78%: Exploded diagram hold (Frame index 120)
+        // - 78% to 92%: Graceful reassembly (Frame index 120 back to 1)
+        // - 92% to 100%: Fully assembled showcase (Frame index 1)
+        if (progress <= 0.08) {
             targetFrame = 1;
-        } else if (progress <= 0.45) {
-            const beatFraction = (progress - 0.15) / 0.30;
+        } else if (progress <= 0.40) {
+            const beatFraction = (progress - 0.08) / 0.32;
             targetFrame = 1 + (beatFraction * (FRAME_COUNT_MAIN - 1));
-        } else if (progress <= 0.85) {
+        } else if (progress <= 0.78) {
             targetFrame = FRAME_COUNT_MAIN;
-        } else if (progress <= 0.94) {
-            const beatFraction = (progress - 0.85) / 0.09;
+        } else if (progress <= 0.92) {
+            const beatFraction = (progress - 0.78) / 0.14;
             targetFrame = FRAME_COUNT_MAIN - (beatFraction * (FRAME_COUNT_MAIN - 1));
         } else {
             targetFrame = 1;
@@ -404,11 +404,11 @@ document.addEventListener('DOMContentLoaded', () => {
             let stateBorder = "rgba(120, 190, 32, 0.15)";
             let logToAdd = null;
 
-            if (progress <= 0.15) {
+            if (progress <= 0.08) {
                 temp = "48°C"; tempPct = 48;
                 speed = "1200 RPM"; speedPct = 20;
                 state = "NOMINAL";
-            } else if (progress <= 0.45) {
+            } else if (progress <= 0.40) {
                 temp = "58°C"; tempPct = 58;
                 speed = "3200 RPM"; speedPct = 55;
                 state = "REVEAL_ACTIVE";
@@ -416,7 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 stateBg = "rgba(255, 215, 0, 0.08)";
                 stateBorder = "rgba(255, 215, 0, 0.15)";
                 logToAdd = "[GPU] DEPLOYING ADA LOVELACE CHIP ENGINE...";
-            } else if (progress <= 0.70) {
+            } else if (progress <= 0.68) {
                 temp = "68°C"; tempPct = 68;
                 speed = "5800 RPM"; speedPct = 95;
                 state = "THERMAL_MAX";
@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 stateBg = "rgba(255, 215, 0, 0.08)";
                 stateBorder = "rgba(255, 215, 0, 0.15)";
                 logToAdd = "[COOLING] DUAL ARC FLOW FANS OPERATING AT 100%";
-            } else if (progress <= 0.94) {
+            } else if (progress <= 0.92) {
                 temp = "72°C"; tempPct = 72;
                 speed = "5400 RPM"; speedPct = 90;
                 state = "RTX_OVERCLOCK";
@@ -728,13 +728,13 @@ document.addEventListener('DOMContentLoaded', () => {
             let targetBaseTemp = 48;
             let targetBaseFan = 1200;
 
-            if (progress <= 0.15) {
+            if (progress <= 0.08) {
                 targetBaseTemp = 48; targetBaseFan = 1200;
-            } else if (progress <= 0.45) {
+            } else if (progress <= 0.40) {
                 targetBaseTemp = 58; targetBaseFan = 3200;
-            } else if (progress <= 0.70) {
+            } else if (progress <= 0.68) {
                 targetBaseTemp = 68; targetBaseFan = 5800;
-            } else if (progress <= 0.94) {
+            } else if (progress <= 0.92) {
                 targetBaseTemp = 72; targetBaseFan = 5400;
             } else {
                 targetBaseTemp = 52; targetBaseFan = 2200;
@@ -806,28 +806,28 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!hotspotsGroup) return;
         
         // Show hotspots overlay container during disassembly stages
-        if (progress >= 0.15 && progress <= 0.94) {
+        if (progress >= 0.08 && progress <= 0.92) {
             hotspotsGroup.classList.add('active');
         } else {
             hotspotsGroup.classList.remove('active');
         }
 
-        // Hotspot Hinge: display during early engineering stage (15% - 40%)
-        if (progress >= 0.15 && progress <= 0.40) {
+        // Hotspot Hinge: display during early engineering stage (8% - 35%)
+        if (progress >= 0.08 && progress <= 0.35) {
             if (hsHinge) hsHinge.classList.add('active');
         } else {
             if (hsHinge) hsHinge.classList.remove('active');
         }
 
-        // Hotspot Cooling: display during full disassembly cooling stage (40% - 68%)
-        if (progress >= 0.40 && progress <= 0.68) {
+        // Hotspot Cooling: display during full disassembly cooling stage (35% - 65%)
+        if (progress >= 0.35 && progress <= 0.65) {
             if (hsCooling) hsCooling.classList.add('active');
         } else {
             if (hsCooling) hsCooling.classList.remove('active');
         }
 
-        // Hotspot GPU: display during core performance showcase stage (68% - 94%)
-        if (progress >= 0.68 && progress <= 0.94) {
+        // Hotspot GPU: display during core performance showcase stage (65% - 78%)
+        if (progress >= 0.65 && progress <= 0.78) {
             if (hsGpu) hsGpu.classList.add('active');
         } else {
             if (hsGpu) hsGpu.classList.remove('active');
