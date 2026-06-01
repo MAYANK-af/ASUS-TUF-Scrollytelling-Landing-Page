@@ -376,7 +376,8 @@ html, body {
 .narrative-block.layout-left {
     align-items: flex-start;
     left: 8rem;
-    max-width: 480px;
+    max-width: 500px;
+    padding: 0;
     text-align: left;
 }
 
@@ -385,7 +386,8 @@ html, body {
     align-items: flex-start;
     left: auto;
     right: 8rem;
-    max-width: 480px;
+    max-width: 500px;
+    padding: 0;
     text-align: left;
 }
 
@@ -853,10 +855,14 @@ html, body {
     
     .narrative-block.layout-left {
         left: 3rem;
+        padding: 0;
+        max-width: calc(100% - 6rem);
     }
     
     .narrative-block.layout-right {
         right: 3rem;
+        padding: 0;
+        max-width: calc(100% - 6rem);
     }
     
     .narrative-title {
@@ -896,11 +902,15 @@ html, body {
     
     .narrative-block.layout-left {
         left: 1.5rem;
+        padding: 0;
+        max-width: calc(100% - 3rem);
     }
     
     .narrative-block.layout-right {
         right: auto;
         left: 1.5rem;
+        padding: 0;
+        max-width: calc(100% - 3rem);
     }
     
     .narrative-card {

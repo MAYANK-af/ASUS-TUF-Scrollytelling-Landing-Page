@@ -254,8 +254,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { id: 'beat-intro', start: 0, end: 0.15, nav: 'nav-item-overview' },
         { id: 'beat-engineering', start: 0.15, end: 0.45, nav: 'nav-item-engineering' },
         { id: 'beat-cooling', start: 0.45, end: 0.70, nav: 'nav-item-cooling' },
-        { id: 'beat-performance', start: 0.70, end: 0.85, nav: 'nav-item-performance' },
-        { id: 'beat-reassembly', start: 0.85, end: 1.0, nav: 'nav-item-overview' }
+        { id: 'beat-performance', start: 0.70, end: 0.94, nav: 'nav-item-performance' },
+        { id: 'beat-reassembly', start: 0.94, end: 1.0, nav: 'nav-item-overview' }
     ];
 
     const navbar = document.getElementById('main-navbar');
@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 targetShiftRatio = -0.14; // Slide right (Engineering text is on the left)
             } else if (progress <= 0.70) {
                 targetShiftRatio = 0.14; // Slide left (Cooling text is on the right)
-            } else if (progress <= 0.85) {
+            } else if (progress <= 0.94) {
                 targetShiftRatio = -0.14; // Slide right (Performance text is on the left)
             } else {
                 targetShiftRatio = 0; // Centered for Outro/Reassembly
@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 targetShiftRatio = -0.06;
             } else if (progress <= 0.70) {
                 targetShiftRatio = 0.08;
-            } else if (progress <= 0.85) {
+            } else if (progress <= 0.94) {
                 targetShiftRatio = -0.08;
             } else {
                 targetShiftRatio = 0;
@@ -305,7 +305,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // - 0% to 15%: Start assembled (Frame index 1)
         // - 15% to 45%: Disassembles (Frame index 1 to 120)
         // - 45% to 85%: Exploded diagram hold (Frame index 120)
-        // - 85% to 100%: Graceful reassembly (Frame index 120 back to 1)
+        // - 85% to 94%: Graceful reassembly (Frame index 120 back to 1)
+        // - 94% to 100%: Fully assembled showcase (Frame index 1)
         if (progress <= 0.15) {
             targetFrame = 1;
         } else if (progress <= 0.45) {
@@ -313,9 +314,11 @@ document.addEventListener('DOMContentLoaded', () => {
             targetFrame = 1 + (beatFraction * (FRAME_COUNT_MAIN - 1));
         } else if (progress <= 0.85) {
             targetFrame = FRAME_COUNT_MAIN;
-        } else {
-            const beatFraction = (progress - 0.85) / 0.15;
+        } else if (progress <= 0.94) {
+            const beatFraction = (progress - 0.85) / 0.09;
             targetFrame = FRAME_COUNT_MAIN - (beatFraction * (FRAME_COUNT_MAIN - 1));
+        } else {
+            targetFrame = 1;
         }
 
         // B. Update Navbar visual state
@@ -412,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 stateBg = "rgba(255, 215, 0, 0.08)";
                 stateBorder = "rgba(255, 215, 0, 0.15)";
                 logToAdd = "[COOLING] DUAL ARC FLOW FANS OPERATING AT 100%";
-            } else if (progress <= 0.85) {
+            } else if (progress <= 0.94) {
                 temp = "72°C"; tempPct = 72;
                 speed = "5400 RPM"; speedPct = 90;
                 state = "RTX_OVERCLOCK";
@@ -722,7 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 targetBaseTemp = 58; targetBaseFan = 3200;
             } else if (progress <= 0.70) {
                 targetBaseTemp = 68; targetBaseFan = 5800;
-            } else if (progress <= 0.85) {
+            } else if (progress <= 0.94) {
                 targetBaseTemp = 72; targetBaseFan = 5400;
             } else {
                 targetBaseTemp = 52; targetBaseFan = 2200;
@@ -794,7 +797,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!hotspotsGroup) return;
         
         // Show hotspots overlay container during disassembly stages
-        if (progress >= 0.15 && progress <= 0.85) {
+        if (progress >= 0.15 && progress <= 0.94) {
             hotspotsGroup.classList.add('active');
         } else {
             hotspotsGroup.classList.remove('active');
@@ -814,8 +817,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (hsCooling) hsCooling.classList.remove('active');
         }
 
-        // Hotspot GPU: display during core performance showcase stage (68% - 85%)
-        if (progress >= 0.68 && progress <= 0.85) {
+        // Hotspot GPU: display during core performance showcase stage (68% - 94%)
+        if (progress >= 0.68 && progress <= 0.94) {
             if (hsGpu) hsGpu.classList.add('active');
         } else {
             if (hsGpu) hsGpu.classList.remove('active');
@@ -1209,7 +1212,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dlss: "DISABLED (NATIVE RES)", rayrecon: "ENABLED (RAY TRACING)", framegen: "OFF",
             thermals: "40 CFM / CPU Temp 61°C Ice-Cold",
             title: "Elden Ring",
-            image: "elden_ring.png",
+            image: "elden ring.avif",
             tag: "RAY TRACING MAX",
             color: "#FFD700"
         },
@@ -1231,7 +1234,7 @@ document.addEventListener('DOMContentLoaded', () => {
             dlss: "DLSS ACTIVE (PERFORMANCE)", rayrecon: "ENABLED (REFLEX STATE)", framegen: "ACTIVE",
             thermals: "52 CFM / CPU Temp 68°C Full Intakes",
             title: "Call of Duty MW3",
-            image: "mw3.jpg",
+            image: "mw3.jpeg",
             tag: "240Hz EXTREME",
             color: "#FF8F00"
         },
