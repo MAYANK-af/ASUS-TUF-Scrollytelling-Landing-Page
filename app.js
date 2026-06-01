@@ -167,11 +167,11 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
 
-        // Edge Crop: Crop 60px from left/right/top and 80px from bottom to completely hide corner Gemini/Veo watermarks
-        const cropLeft = 60;
-        const cropRight = 60;
-        const cropTop = 60;
-        const cropBottom = 80;
+        // Edge Crop: Crop 100px from left/top, 120px from right/bottom to completely hide corner Gemini/Veo watermarks
+        const cropLeft = 100;
+        const cropRight = 120;
+        const cropTop = 100;
+        const cropBottom = 120;
 
         const srcX = cropLeft;
         const srcY = cropTop;
