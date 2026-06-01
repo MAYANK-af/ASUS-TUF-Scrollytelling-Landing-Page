@@ -1,0 +1,1872 @@
+/* style.css - ASUS TUF Gaming Premium Brand Style Guide */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* HSL Tailored Luxury Color Palette */
+    --color-void: #000000;
+    --color-dark-charcoal: #050505;
+    --color-military-dark: #0A0A0C;
+    --color-text-primary: rgba(255, 255, 255, 0.9);
+    --color-text-secondary: rgba(255, 255, 255, 0.6);
+    --color-text-muted: rgba(255, 255, 255, 0.35);
+    
+    /* TUF Technical Accents */
+    --color-tactical-yellow: #FFD700;
+    --color-military-green: #78BE20;
+    --color-cyber-cyan: #00E5FF;
+
+    /* Active Dynamic Accent Variables (Swapped by Themes) */
+    --color-accent: var(--color-tactical-yellow);
+    --color-accent-rgb: 255, 215, 0;
+    --glow-accent: rgba(var(--color-accent-rgb), 0.15);
+    --accent-gradient: linear-gradient(135deg, var(--color-tactical-yellow) 0%, var(--color-military-green) 100%);
+    
+    /* Sleek Glows and Borders */
+    --border-glow: var(--glow-accent);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --accent-glow: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.1) 0%, rgba(5, 5, 5, 0) 70%);
+    
+    /* Font Stack */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+    width: 100%;
+    background-color: var(--color-void);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip; /* clip does not break position: sticky! */
+    scroll-behavior: auto; /* Let custom JS scroll interpolation handle smoothness */
+}
+
+/* Base Utility Classes */
+.text-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.text-gradient {
+    background: linear-gradient(180deg, #FFFFFF 60%, var(--color-tactical-yellow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Translucent Glassmorphism Loading Screen */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-void);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), visibility 1s;
+}
+
+.loader-container {
+    text-align: center;
+}
+
+.loader-logo {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: #FFFFFF;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.loader-logo span {
+    color: var(--color-tactical-yellow);
+}
+
+.loader-bar-bg {
+    width: 240px;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    margin: 1rem auto;
+    overflow: hidden;
+    position: relative;
+}
+
+.loader-bar-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--color-military-green), var(--color-tactical-yellow));
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    transition: width 0.1s ease-out;
+}
+
+.loader-text {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Translucent Apple-inspired Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 52px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3.5rem;
+    border-bottom: 1px solid transparent;
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                backdrop-filter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar.scrolled {
+    background-color: rgba(5, 5, 5, 0.72);
+    border-color: var(--border-subtle);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.nav-brand {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.nav-brand span {
+    color: var(--color-tactical-yellow);
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #FFFFFF;
+}
+
+.nav-links li.active a {
+    color: var(--color-tactical-yellow);
+    font-weight: 500;
+}
+
+.nav-cta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 0.45rem 1.1rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(120, 190, 32, 0.1) 100%);
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.05);
+}
+
+.nav-cta:hover {
+    background: linear-gradient(135deg, var(--color-tactical-yellow) 0%, var(--color-military-green) 100%);
+    color: #000000;
+    border-color: transparent;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Fixed Scrollytelling Pinned Stage */
+.scrolly-container {
+    position: relative;
+    width: 100%;
+    height: 480vh; /* Massive scroll boundary for story beats */
+    background-color: var(--color-void);
+}
+
+.sticky-canvas-wrapper {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    background-color: var(--color-void);
+}
+
+#hero-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: var(--color-void);
+    filter: brightness(0.96) contrast(1.08); /* Cinematic grading: crushes shadow JPEG grain into pure black void & boosts rim light pop */
+}
+
+/* Subtle High-Tech Grid Pattern and Radial Gradients */
+.tech-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tech-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.03;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 60px 60px;
+    background-position: center center;
+}
+
+.radial-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    height: 70%;
+    background: radial-gradient(circle, rgba(120, 190, 32, 0.04) 0%, rgba(255, 215, 0, 0.02) 40%, rgba(0, 0, 0, 0) 70%);
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+/* Cinematic Black Edge Vignette overlay */
+.vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.78) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Tactical Corner HUD Crosshair Indicators */
+.hud-crosshair {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+    z-index: 5;
+    transition: border-color 0.4s ease;
+}
+
+.scrolly-container:hover .hud-crosshair {
+    border-color: rgba(255, 215, 0, 0.25);
+}
+
+.hud-crosshair.top-left { top: 30px; left: 30px; border-right: none; border-bottom: none; }
+.hud-crosshair.top-right { top: 30px; right: 30px; border-left: none; border-bottom: none; }
+.hud-crosshair.bottom-left { bottom: 30px; left: 30px; border-right: none; border-top: none; }
+.hud-crosshair.bottom-right { bottom: 30px; right: 30px; border-left: none; border-top: none; }
+
+/* Narrative Text Content Overlay */
+.narrative-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.narrative-block {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 6rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.8s;
+    z-index: 3;
+}
+
+.narrative-block.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Premium floating technical HUD cards */
+.narrative-card {
+    background: rgba(3, 3, 3, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2.8rem;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9),
+                0 0 40px rgba(255, 215, 0, 0.02);
+    max-width: 500px;
+    width: 100%;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.narrative-card:hover {
+    border-color: rgba(255, 215, 0, 0.15);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9),
+                0 0 50px rgba(255, 215, 0, 0.04);
+}
+
+/* Center Layout aligned intro/outro (positioned at the top to clear the laptop) */
+.narrative-block.layout-center {
+    align-items: center;
+    text-align: center;
+    justify-content: flex-start;
+    padding: 7rem 15% 0 15%;
+}
+
+/* Left Layout aligned text */
+.narrative-block.layout-left {
+    align-items: flex-start;
+    left: 6rem;
+    max-width: 580px;
+    text-align: left;
+}
+
+/* Right Layout aligned text */
+.narrative-block.layout-right {
+    align-items: flex-start;
+    left: auto;
+    right: 6rem;
+    max-width: 580px;
+    text-align: left;
+}
+
+/* Premium Typography Details */
+.narrative-category {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--color-tactical-yellow);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.narrative-category::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-military-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--color-military-green);
+}
+
+.narrative-title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--color-text-primary);
+    margin-bottom: 1.8rem;
+}
+
+.narrative-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    font-weight: 400;
+}
+
+.narrative-desc p {
+    margin-bottom: 1rem;
+}
+
+.narrative-desc p:last-child {
+    margin-bottom: 0;
+}
+
+/* Editorial CTA Buttons */
+.cta-group {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2.2rem;
+}
+
+.btn-primary {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 0.8rem 2.2rem;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(135deg, var(--color-tactical-yellow) 0%, var(--color-military-green) 100%);
+    color: #000000;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+}
+
+.btn-secondary {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.8rem 2.2rem;
+    border-radius: 30px;
+    border: 1px solid var(--border-subtle);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--color-text-secondary);
+}
+
+/* Bullet technical cards in narrative overlays */
+.tech-bullet-list {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.tech-bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.bullet-icon {
+    margin-top: 0.3rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-tactical-yellow);
+    box-shadow: 0 0 6px var(--color-tactical-yellow);
+    flex-shrink: 0;
+}
+
+.bullet-text {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+}
+
+.bullet-text strong {
+    color: var(--color-text-primary);
+    font-weight: 500;
+}
+
+/* Animated Downward Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.scroll-indicator.hidden {
+    opacity: 0;
+}
+
+.scroll-text {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.scroll-mouse {
+    width: 18px;
+    height: 30px;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 20px;
+    position: relative;
+}
+
+.scroll-wheel {
+    width: 2px;
+    height: 6px;
+    background-color: var(--color-tactical-yellow);
+    border-radius: 1px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollMouse 1.8s infinite ease-in-out;
+}
+
+@keyframes scrollMouse {
+    0% {
+        top: 6px;
+        opacity: 1;
+    }
+    50% {
+        top: 14px;
+        opacity: 0.2;
+    }
+    100% {
+        top: 6px;
+        opacity: 1;
+    }
+}
+
+/* SECTION 2: Premium Specs & Interactive Component Scrubbers */
+.specs-section {
+    position: relative;
+    width: 100%;
+    background-color: var(--color-void);
+    padding: 8rem 4rem;
+    border-top: 1px solid var(--border-subtle);
+    z-index: 10;
+}
+
+.specs-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-hdr {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.section-category {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--color-military-green);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+}
+
+/* Interactive Component Grid */
+.interactive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    margin-bottom: 6rem;
+}
+
+/* Hover-to-Scrub Cinematic Cards */
+.scrub-card {
+    position: relative;
+    background-color: var(--color-military-dark);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    cursor: ew-resize; /* Side-to-side scrub prompt */
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.scrub-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0) 80%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.scrub-card:hover {
+    border-color: rgba(255, 215, 0, 0.25);
+    box-shadow: 0 15px 40px rgba(255, 215, 0, 0.04);
+    transform: translateY(-4px);
+}
+
+/* canvas for scrub rendering */
+.scrub-canvas {
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    display: block;
+    filter: brightness(0.96) contrast(1.08); /* Cinematic grading: crushes shadow JPEG grain into pure black & boosts highlight gloss */
+}
+
+/* UI hints overlaying cards */
+.card-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.card-tag {
+    align-self: flex-start;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 0.35rem 0.75rem;
+    border-radius: 12px;
+    background-color: rgba(0, 0, 0, 0.75);
+    border: 1px solid var(--border-subtle);
+    color: var(--color-tactical-yellow);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.card-tag span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-tactical-yellow);
+    box-shadow: 0 0 5px var(--color-tactical-yellow);
+}
+
+.card-scrub-prompt {
+    align-self: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    background-color: rgba(0, 0, 0, 0.65);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+}
+
+.scrub-card:hover .card-scrub-prompt {
+    opacity: 0; /* Hide prompt when actively hovering/scrubbing */
+}
+
+.card-meta {
+    width: 100%;
+}
+
+.card-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    margin-bottom: 0.4rem;
+}
+
+.card-desc {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+}
+
+/* Full Specs Table Card */
+.specs-table-card {
+    background-color: var(--color-dark-charcoal);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 3rem;
+}
+
+.table-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 2.2rem;
+    letter-spacing: -0.02em;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.2rem;
+}
+
+.spec-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 1rem;
+}
+
+.spec-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.spec-value {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+
+/* Premium Footnote / Footer */
+.premium-footer {
+    background-color: var(--color-void);
+    border-top: 1px solid var(--border-subtle);
+    padding: 4rem;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.footer-logo {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.2rem;
+}
+
+.footer-logo span {
+    color: var(--color-tactical-yellow);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    margin-bottom: 1.8rem;
+}
+
+.footer-links a {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-tactical-yellow);
+}
+
+.footer-copy {
+    font-size: 0.7rem;
+    line-height: 1.6;
+}
+
+/* Responsive Scaling Breakpoints */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 0 2rem;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    .narrative-block {
+        padding: 0 3rem;
+    }
+    
+    .narrative-block.layout-left {
+        left: 3rem;
+    }
+    
+    .narrative-block.layout-right {
+        right: 3rem;
+    }
+    
+    .narrative-title {
+        font-size: 3rem;
+    }
+    
+    .interactive-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .specs-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        padding: 0 1rem;
+    }
+    
+    .narrative-block {
+        padding: 0 1.5rem;
+        justify-content: flex-end;
+        padding-bottom: 6rem;
+    }
+    
+    .narrative-block.layout-left {
+        left: 1.5rem;
+    }
+    
+    .narrative-block.layout-right {
+        right: auto;
+        left: 1.5rem;
+    }
+    
+    .narrative-card {
+        padding: 1.8rem;
+    }
+    
+    .narrative-block.layout-center {
+        padding-top: 5rem;
+    }
+    
+    .narrative-title {
+        font-size: 2.2rem;
+    }
+    
+    .narrative-desc {
+        font-size: 0.95rem;
+    }
+    
+    .cta-group {
+        flex-direction: column;
+        gap: 0.8rem;
+        width: 100%;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .specs-section {
+        padding: 6rem 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .specs-table-card {
+        padding: 1.5rem;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   HUD TELEMETRY DASHBOARD STYLE SPECIFICATIONS
+   ------------------------------------------------------------------------- */
+.hud-dashboard {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.hud-panel {
+    position: absolute;
+    width: 250px;
+    padding: 1.3rem;
+    background: rgba(3, 3, 3, 0.42);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    pointer-events: auto;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hud-panel:hover {
+    border-color: rgba(255, 215, 0, 0.15);
+    box-shadow: 0 15px 40px rgba(255, 215, 0, 0.03);
+}
+
+.hud-panel.panel-left {
+    top: 75px;
+    left: 30px;
+}
+
+.hud-panel.panel-right {
+    top: 75px;
+    right: 30px;
+}
+
+.hud-header {
+    font-size: 0.62rem;
+    font-weight: 700;
+    font-family: monospace;
+    letter-spacing: 0.15em;
+    color: var(--color-tactical-yellow);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.hud-header::after {
+    content: '[ONLINE]';
+    color: var(--color-military-green);
+    animation: blinkStatus 1.8s infinite steps(2);
+}
+
+@keyframes blinkStatus {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+.hud-log-container {
+    height: 110px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    scroll-behavior: smooth;
+}
+
+.hud-log-line {
+    font-size: 0.65rem;
+    font-family: monospace;
+    line-height: 1.4;
+    color: var(--color-military-green);
+    opacity: 0.85;
+    word-break: break-all;
+    animation: printLine 0.4s ease-out forwards;
+}
+
+@keyframes printLine {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 0.85;
+        transform: translateY(0);
+    }
+}
+
+.hud-stats-widget {
+    margin-bottom: 0.9rem;
+}
+
+.hud-stats-widget:last-child {
+    margin-bottom: 0;
+}
+
+.stats-label {
+    font-size: 0.58rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+
+.stats-value-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.stats-value {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-family: monospace;
+    flex-shrink: 0;
+}
+
+.stats-bar-bg {
+    width: 100%;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.stats-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.8s ease;
+}
+
+.stats-bar-fill.fill-green {
+    background-color: var(--color-military-green);
+    box-shadow: 0 0 6px var(--color-military-green);
+}
+
+.stats-bar-fill.fill-yellow {
+    background-color: var(--color-tactical-yellow);
+    box-shadow: 0 0 6px var(--color-tactical-yellow);
+}
+
+.stats-status {
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: monospace;
+    color: var(--color-military-green);
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background-color: rgba(120, 190, 32, 0.08);
+    border: 1px solid rgba(120, 190, 32, 0.15);
+    margin-top: 0.2rem;
+}
+
+@media (max-width: 900px) {
+    .hud-dashboard {
+        display: none; /* De-clutter narrow viewports to keep performance pristine */
+    }
+}
+
+/* =========================================================================
+   ASUS TUF ELITE SENSORY & DYNAMIC TELEMETRY STYLING MODULES
+   ========================================================================= */
+
+/* A. Laser Scanline Sweep & Active Grid Cells */
+.tech-grid {
+    position: relative;
+    overflow: hidden;
+    animation: gridCellFlicker 8s infinite alternate ease-in-out;
+}
+
+.tech-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        rgba(var(--color-accent-rgb), 0) 0%, 
+        rgba(var(--color-accent-rgb), 0.8) 50%, 
+        rgba(var(--color-accent-rgb), 0) 100%);
+    box-shadow: 0 0 15px rgba(var(--color-accent-rgb), 0.5);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 3;
+    animation: laserSweep 12s infinite linear;
+}
+
+@keyframes laserSweep {
+    0% { top: -5%; }
+    100% { top: 105%; }
+}
+
+@keyframes gridCellFlicker {
+    0%, 100% { opacity: 0.03; }
+    45%, 55% { opacity: 0.05; }
+    50% { opacity: 0.015; }
+}
+
+/* B. Editorial Chromatic Glitch Aberration */
+.glitch-active .narrative-title,
+.glitch-active .hud-panel,
+.glitch-active #hero-canvas {
+    animation: chromaticGlitch 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes chromaticGlitch {
+    0% {
+        transform: translate(0);
+        filter: hue-rotate(0deg) contrast(1);
+        text-shadow: none;
+    }
+    15% {
+        transform: translate(-3px, 2px);
+        filter: hue-rotate(15deg) contrast(1.1);
+        text-shadow: -2px 0 var(--color-cyber-cyan), 2px 0 var(--color-tactical-yellow);
+    }
+    30% {
+        transform: translate(3px, -2px);
+        filter: hue-rotate(-15deg) contrast(1.2);
+        text-shadow: 2px -1px var(--color-military-green), -2px 1px var(--color-cyber-cyan);
+    }
+    45% {
+        transform: translate(-1px, -1px);
+        filter: hue-rotate(5deg) contrast(0.9);
+        text-shadow: -1px 2px var(--color-tactical-yellow), 1px -2px var(--color-military-green);
+    }
+    60% {
+        transform: translate(2px, 1px);
+        filter: hue-rotate(0deg) contrast(1);
+        text-shadow: 1px 0 var(--color-cyber-cyan), -1px 0 var(--color-tactical-yellow);
+    }
+    80% {
+        transform: translate(-1px, 1px);
+        filter: contrast(1.05);
+    }
+    100% {
+        transform: translate(0);
+        filter: none;
+        text-shadow: none;
+    }
+}
+
+/* C. Navbar Actions & Autopilot Cinematic Trigger */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-auto-run-btn {
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-family: monospace;
+    letter-spacing: 0.15em;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-text-secondary);
+    padding: 0.45rem 0.9rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+}
+
+.nav-auto-run-btn:hover,
+.nav-auto-run-btn.active {
+    color: var(--color-accent);
+    border-color: rgba(var(--color-accent-rgb), 0.35);
+    background: rgba(var(--color-accent-rgb), 0.05);
+    box-shadow: 0 0 10px rgba(var(--color-accent-rgb), 0.1);
+    text-shadow: 0 0 5px rgba(var(--color-accent-rgb), 0.3);
+}
+
+/* D. Web Audio Programmatic Synthesizer Toggle & Canvas visualizer */
+.nav-sound-control {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: auto;
+    user-select: none;
+}
+
+.nav-sound-control:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sound-status-label {
+    font-size: 0.55rem;
+    font-weight: 700;
+    font-family: monospace;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    transition: color 0.3s ease;
+}
+
+.nav-sound-control.unmuted .sound-status-label {
+    color: var(--color-accent);
+    text-shadow: 0 0 5px rgba(var(--color-accent-rgb), 0.3);
+}
+
+#audio-spectrum {
+    display: block;
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
+}
+
+.nav-sound-control.unmuted #audio-spectrum {
+    opacity: 0.85;
+}
+
+/* E. Telemetry HUD Color Theme Switcher Widget */
+.hud-theme-switcher {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+}
+
+.theme-btn {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    outline: none;
+}
+
+.theme-btn::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    transition: border-color 0.3s ease;
+}
+
+.theme-btn.active::after {
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.theme-btn:hover {
+    transform: scale(1.2);
+}
+
+/* F. Corner Crosshairs Data Overlays */
+.crosshair-data {
+    position: absolute;
+    font-size: 0.52rem;
+    font-family: monospace;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    opacity: 0.7;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.top-left .crosshair-data { top: -16px; left: 0; }
+.top-right .crosshair-data { top: -16px; right: 0; }
+.bottom-left .crosshair-data { bottom: -16px; left: 0; }
+.bottom-right .crosshair-data { bottom: -16px; right: 0; }
+
+/* G. Pulsing Interactive Hotspots Over the Canvas */
+.hud-hotspots-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let pointer events pass to canvas, unless hovering hotspots */
+    z-index: 5;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                visibility 0.6s;
+}
+
+.hud-hotspots-container.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hud-hotspot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    pointer-events: auto; /* Active triggers */
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.hud-hotspot.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hotspot-pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(var(--color-accent-rgb), 0.5);
+    animation: pulseHotspot 2.2s infinite ease-out;
+    pointer-events: none;
+}
+
+.hotspot-trigger {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.hud-hotspot:hover .hotspot-trigger {
+    background-color: var(--color-accent);
+    transform: translate(-50%, -50%) scale(1.3);
+    box-shadow: 0 0 12px rgba(var(--color-accent-rgb), 0.8);
+}
+
+.hotspot-tooltip {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    width: 230px;
+    padding: 1.1rem;
+    background: rgba(3, 3, 3, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(var(--color-accent-rgb), 0.03);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.4s;
+    z-index: 100;
+}
+
+.hud-hotspot:hover .hotspot-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    border-color: rgba(var(--color-accent-rgb), 0.25);
+}
+
+.tooltip-hdr {
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-family: monospace;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+    margin-bottom: 0.4rem;
+}
+
+.tooltip-body {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+}
+
+@keyframes pulseHotspot {
+    0% {
+        transform: scale(0.6);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+/* H. Elegant Dynamic Multi-Color Theme Overrides */
+body.theme-yellow {
+    --color-tactical-yellow: #FFD700;
+    --color-military-green: #78BE20;
+    --color-accent: var(--color-tactical-yellow);
+    --color-accent-rgb: 255, 215, 0;
+    --glow-accent: rgba(255, 215, 0, 0.15);
+    --accent-gradient: linear-gradient(135deg, var(--color-tactical-yellow) 0%, var(--color-military-green) 100%);
+}
+body.theme-green {
+    --color-tactical-yellow: #78BE20;
+    --color-military-green: #4D8B10; /* Darker gradient trailing green */
+    --color-accent: var(--color-tactical-yellow);
+    --color-accent-rgb: 120, 190, 32;
+    --glow-accent: rgba(120, 190, 32, 0.15);
+    --accent-gradient: linear-gradient(135deg, var(--color-tactical-yellow) 0%, var(--color-military-green) 100%);
+}
+body.theme-cyan {
+    --color-tactical-yellow: #00E5FF;
+    --color-military-green: #00838F; /* Darker gradient trailing cyan */
+    --color-accent: var(--color-tactical-yellow);
+    --color-accent-rgb: 0, 229, 255;
+    --glow-accent: rgba(0, 229, 255, 0.15);
+    --accent-gradient: linear-gradient(135deg, var(--color-tactical-yellow) 0%, var(--color-military-green) 100%);
+}
+
+/* =========================================================================
+   ASUS TUF CREATIVE SHOWROOM PHASE 2 STYLING UPGRADES
+   ========================================================================= */
+
+/* 1. sliding vault Shutter Preloader Panels */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), visibility 1s;
+}
+
+.loader-shutter {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background-color: var(--color-void);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+    z-index: 1;
+}
+
+.left-shutter {
+    left: 0;
+    transform: translateX(0);
+    box-shadow: 15px 0 30px rgba(0, 0, 0, 0.9);
+}
+
+.right-shutter {
+    right: 0;
+    transform: translateX(0);
+    box-shadow: -15px 0 30px rgba(0, 0, 0, 0.9);
+    border-right: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#loading-screen.shutter-open .left-shutter {
+    transform: translateX(-100%);
+}
+
+#loading-screen.shutter-open .right-shutter {
+    transform: translateX(100%);
+}
+
+#loading-screen.shutter-open .loader-container {
+    opacity: 0;
+    transform: scale(0.9) translateY(-10px);
+    pointer-events: none;
+}
+
+.loader-container {
+    position: relative;
+    z-index: 2;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 2. Aura RGB Backlit Keyboard customizer styling */
+.kbd-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.kbd-presets-panel {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.kbd-preset-btn {
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: monospace;
+    letter-spacing: 0.05em;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--color-text-secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+}
+
+.kbd-preset-btn:hover,
+.kbd-preset-btn.active {
+    color: var(--color-accent);
+    border-color: rgba(var(--color-accent-rgb), 0.35);
+    background: rgba(var(--color-accent-rgb), 0.05);
+    box-shadow: 0 0 10px rgba(var(--color-accent-rgb), 0.05);
+}
+
+.keyboard-interactive-area {
+    margin-top: 2rem;
+    background: #040405;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 2.2rem;
+}
+
+.keyboard-svg-wrapper {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Default Keycaps */
+.kbd-key {
+    transition: fill 0.3s ease, stroke 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+}
+
+/* Active backlit glowing keys */
+.kbd-key.backlit {
+    fill: rgba(var(--color-accent-rgb), 0.18);
+    stroke: var(--color-accent);
+    filter: drop-shadow(0 0 3px var(--color-accent));
+}
+
+.keyboard-controls-panel {
+    margin-top: 1.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    animation: fadeInKbdControls 0.5s ease-out;
+}
+
+@keyframes fadeInKbdControls {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.kbd-color-picker-container {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 450px;
+}
+
+.kbd-spectrum-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, 
+        red 0%, yellow 17%, green 33%, cyan 50%, blue 67%, magenta 83%, red 100%);
+    outline: none;
+    cursor: pointer;
+}
+
+.kbd-spectrum-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2px solid #000000;
+    box-shadow: 0 0 6px rgba(255,255,255,0.8);
+    cursor: pointer;
+}
+
+.kbd-color-preview {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+    transition: background-color 0.1s ease;
+}
+
+/* 3. Game Benchmark Gauge Circular dials */
+.benchmark-container-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.benchmark-gauge-area {
+    display: flex;
+    justify-content: center;
+}
+
+.speedo-wrapper {
+    position: relative;
+    width: 180px;
+    height: 180px;
+}
+
+.speedo-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.speedo-text-block {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.speedo-fps-val {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 800;
+    font-family: monospace;
+    line-height: 1;
+    color: #FFFFFF;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+    transition: color 0.8s;
+}
+
+.speedo-fps-lbl {
+    font-size: 0.6rem;
+    font-weight: 700;
+    font-family: monospace;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+}
+
+.benchmark-stats-area {
+    width: 100%;
+}
+
+.game-presets-row {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.game-btn {
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: monospace;
+    letter-spacing: 0.05em;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--color-text-secondary);
+    padding: 0.45rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.game-btn:hover,
+.game-btn.active {
+    color: var(--color-accent);
+    border-color: rgba(var(--color-accent-rgb), 0.25);
+    background: rgba(var(--color-accent-rgb), 0.04);
+}
+
+.benchmark-specs-panel {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.bench-spec-line {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    padding-bottom: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.bench-spec-line:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.bench-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.bench-spec-line-row {
+    display: flex;
+    gap: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    padding-bottom: 0.6rem;
+}
+
+.bench-spec-subcell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.bench-status-badge {
+    font-size: 0.58rem;
+    font-weight: 700;
+    font-family: monospace;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+    color: var(--color-text-muted);
+    display: inline-block;
+    align-self: flex-start;
+    letter-spacing: 0.05em;
+    transition: all 0.5s ease;
+}
+
+.bench-status-badge.active {
+    background: rgba(var(--color-accent-rgb), 0.08);
+    border-color: rgba(var(--color-accent-rgb), 0.2);
+    color: var(--color-accent);
+    text-shadow: 0 0 4px rgba(var(--color-accent-rgb), 0.2);
+    box-shadow: 0 0 8px rgba(var(--color-accent-rgb), 0.03);
+}
+
+/* 4. Mouse-Tilt 3D Perspective Hologram panels */
+.scrolly-container,
+.specs-section {
+    perspective: 1000px;
+}
+
+.narrative-card,
+.scrub-card,
+.specs-table-card {
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out, border-color 0.4s ease, box-shadow 0.4s ease;
+    will-change: transform;
+}
+
+@media (max-width: 768px) {
+    .benchmark-container-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .bench-spec-line-row {
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+    .interactive-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+/* 5. Image Showcase Cards Zoom Response */
+.image-showcase-card:hover .showcase-img {
+    filter: brightness(0.96) contrast(1.06);
+    transform: scale(1.03);
+}
+
+.image-showcase-card .cropped-img-wrapper .showcase-img {
+    /* Special transition for cropped absolute image */
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+.image-showcase-card .showcase-img {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+/* Custom 3D hover overlay adjustments for preorder card */
+.preorder-glass-panel {
+    transition: transform 0.2s ease-out, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* 6. Preorder Grid and Responsive Layout */
+.preorder-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+@media (max-width: 900px) {
+    .preorder-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+    .preorder-grid .image-showcase-card {
+        margin: 0 auto;
+    }
+}
+
+
+
+
+

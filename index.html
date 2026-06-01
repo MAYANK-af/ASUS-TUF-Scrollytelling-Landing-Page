@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASUS TUF Gaming Laptop - Performance Perfected</title>
+    <meta name="description" content="Experience the Apple-level cinematic reveal of the all-new ASUS TUF Gaming Laptop Series. Engineered for victory, built to last.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cinematic Technical sliding Shutter Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-shutter left-shutter"></div>
+        <div class="loader-shutter right-shutter"></div>
+        <div class="loader-container">
+            <div class="loader-logo">TUF <span>GAMING</span></div>
+            <div class="loader-bar-bg">
+                <div class="loader-bar-fill" id="loader-progress"></div>
+            </div>
+            <div class="loader-text" id="loader-label">Preloading Assets (0%)</div>
+        </div>
+    </div>
+
+    <!-- Translucent Sticky Navigation Bar -->
+    <nav class="navbar" id="main-navbar">
+        <a href="#" class="nav-brand">TUF <span>GAMING</span></a>
+        <ul class="nav-links">
+            <li class="active" id="nav-item-overview"><a href="#overview">Overview</a></li>
+            <li id="nav-item-engineering"><a href="#engineering">Engineering</a></li>
+            <li id="nav-item-cooling"><a href="#cooling">Cooling</a></li>
+            <li id="nav-item-performance"><a href="#performance">Performance</a></li>
+            <li id="nav-item-specs"><a href="#specs">Specs</a></li>
+        </ul>
+        <div class="navbar-actions">
+            <button id="nav-auto-run" class="nav-auto-run-btn" title="Autopilot Cinematic Showcase">[AUTOPILOT]</button>
+            <div class="nav-sound-control" id="sound-toggle" title="Toggle System Telemetry Audio">
+                <canvas id="audio-spectrum" width="40" height="16"></canvas>
+                <span class="sound-status-label" id="sound-label">MUTED</span>
+            </div>
+            <a href="#preorder" class="nav-cta">Experience TUF Gaming</a>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: FIXED CANVAS SCROLLYTELLING CONTAINER -->
+    <main class="scrolly-container" id="overview">
+        <div class="sticky-canvas-wrapper">
+            <!-- Technical HUD Dashboard Panel Overlay -->
+            <div class="hud-dashboard">
+                <!-- Left Side HUD: Diagnostic Console Log -->
+                <div class="hud-panel panel-left">
+                    <div class="hud-header">TUF_DIAGNOSTICS</div>
+                    <div class="hud-log-container" id="hud-console-log">
+                        <div class="hud-log-line">[SYS] INITIALIZING ORBITAL COMPONENT REVEAL...</div>
+                        <div class="hud-log-line">[SYS] ALL ENGINES NOMINAL. READY FOR DESCENT.</div>
+                    </div>
+                </div>
+
+                <!-- Right Side HUD: Telemetry Graphs -->
+                <div class="hud-panel panel-right">
+                    <div class="hud-header">CORE_TELEMETRY</div>
+                    <div class="hud-stats-widget">
+                        <div class="stats-label">GPU TEMPERATURE</div>
+                        <div class="stats-value-row">
+                            <span class="stats-value" id="hud-gpu-temp">48°C</span>
+                            <div class="stats-bar-bg"><div class="stats-bar-fill fill-green" id="hud-gpu-bar" style="width: 48%;"></div></div>
+                        </div>
+                    </div>
+                    <div class="hud-stats-widget">
+                        <div class="stats-label">ARC FLOW FAN SPEED</div>
+                        <div class="stats-value-row">
+                            <span class="stats-value" id="hud-fan-speed">1200 RPM</span>
+                            <div class="stats-bar-bg"><div class="stats-bar-fill fill-yellow" id="hud-fan-bar" style="width: 25%;"></div></div>
+                        </div>
+                    </div>
+                    <div class="hud-stats-widget">
+                        <div class="stats-label">MILITARY CORE STATE</div>
+                        <span class="stats-status" id="hud-sys-state">NOMINAL</span>
+                    </div>
+                    <div class="hud-stats-widget">
+                        <div class="stats-label">HUD SYSTEM COLOR</div>
+                        <div class="hud-theme-switcher">
+                            <button class="theme-btn active" data-theme="yellow" style="background-color: #FFD700;" title="TUF Tactical Yellow"></button>
+                            <button class="theme-btn" data-theme="green" style="background-color: #78BE20;" title="Stealth Military Green"></button>
+                            <button class="theme-btn" data-theme="cyan" style="background-color: #00E5FF;" title="Cyberspace Cyan"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tactical Corner HUD Crosshair Indicators -->
+            <div class="hud-crosshair top-left">
+                <span class="crosshair-data">LAT_45.928</span>
+            </div>
+            <div class="hud-crosshair top-right">
+                <span class="crosshair-data">SEC_TUF_810H</span>
+            </div>
+            <div class="hud-crosshair bottom-left">
+                <span class="crosshair-data">X: <span id="mouse-x">000</span> px</span>
+            </div>
+            <div class="hud-crosshair bottom-right">
+                <span class="crosshair-data">Y: <span id="mouse-y">000</span> px</span>
+            </div>
+
+            <!-- Hardware Accelerated HTML5 Canvas -->
+            <canvas id="hero-canvas"></canvas>
+
+            <!-- Pulsing Engineering Hotspots -->
+            <div class="hud-hotspots-container" id="hotspots-group">
+                <!-- Hotspot 1: Military Hinge (Scroll progress 15% - 40%) -->
+                <div class="hud-hotspot" id="hotspot-hinge" style="top: 35%; left: 62%;">
+                    <div class="hotspot-pulse"></div>
+                    <div class="hotspot-trigger"></div>
+                    <div class="hotspot-tooltip">
+                        <div class="tooltip-hdr">MILITARY CHASSIS</div>
+                        <div class="tooltip-body">MIL-STD-810H vibration and shock reinforced armor panels.</div>
+                    </div>
+                </div>
+                <!-- Hotspot 2: Cooling Engine (Scroll progress 45% - 70%) -->
+                <div class="hud-hotspot" id="hotspot-cooling" style="top: 48%; left: 52%;">
+                    <div class="hotspot-pulse"></div>
+                    <div class="hotspot-trigger"></div>
+                    <div class="hotspot-tooltip">
+                        <div class="tooltip-hdr">COOLING ENGINE</div>
+                        <div class="tooltip-body">Dual 84-blade Arc Flow Fans™ with high-velocity air intakes.</div>
+                    </div>
+                </div>
+                <!-- Hotspot 3: RTX GPU (Scroll progress 70% - 85%) -->
+                <div class="hud-hotspot" id="hotspot-gpu" style="top: 55%; left: 45%;">
+                    <div class="hotspot-pulse"></div>
+                    <div class="hotspot-trigger"></div>
+                    <div class="hotspot-tooltip">
+                        <div class="tooltip-hdr">RTX PROCESSOR</div>
+                        <div class="tooltip-body">NVIDIA® GeForce RTX™ 4070 running up to 140W max TGP.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cinematic Grid, Radial Glow, and Edge Vignette -->
+            <div class="tech-overlay">
+                <div class="tech-grid"></div>
+                <div class="radial-glow"></div>
+                <div class="vignette"></div>
+            </div>
+
+            <!-- Animated Downward Scroll Indicator -->
+            <div class="scroll-indicator" id="hero-scroll-indicator">
+                <span class="scroll-text">Scroll to Explode</span>
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+            </div>
+
+            <!-- Narratives overlaying the canvas at specific intervals -->
+            <div class="narrative-overlay">
+                
+                <!-- Beat 1: Intro / Hero (0% - 15%) -->
+                <section class="narrative-block layout-center active" id="beat-intro">
+                    <h2 class="narrative-category">Flagship Elite</h2>
+                    <h1 class="narrative-title text-glow text-gradient">ASUS TUF Gaming</h1>
+                    <div class="narrative-desc">
+                        <p style="font-size: 1.35rem; font-weight: 500; color: #FFFFFF; margin-bottom: 0.8rem;">Performance, perfected.</p>
+                        <p>Built for those who demand more. Flagship gaming performance,</p>
+                        <p>re-engineered for a world that never stops.</p>
+                    </div>
+                </section>
+
+                <!-- Beat 2: Engineering Reveal (15% - 40%) -->
+                <section class="narrative-block layout-left" id="beat-engineering">
+                    <div class="narrative-card">
+                        <h2 class="narrative-category">Internal Architecture</h2>
+                        <h1 class="narrative-title text-gradient">Precision-engineered<br>for victory.</h1>
+                        <div class="narrative-desc">
+                            <p>A custom GPU architecture, advanced vapor-chamber cooling, and optimized airflow deliver desktop-class performance.</p>
+                            <p style="margin-top: 0.8rem;">Every component is tuned for power, speed, and endurance — session after session.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Beat 3: Cooling & Thermals (40% - 65%) -->
+                <section class="narrative-block layout-right" id="beat-cooling">
+                    <div class="narrative-card">
+                        <h2 class="narrative-category">Thermal Dynamics</h2>
+                        <h1 class="narrative-title text-gradient">Adaptive thermal<br>management, redefined.</h1>
+                        <div class="tech-bullet-list">
+                            <div class="tech-bullet">
+                                <span class="bullet-icon"></span>
+                                <span class="bullet-text"><strong>Dual Arc Flow Fans</strong> push high-volume airflow in every direction.</span>
+                            </div>
+                            <div class="tech-bullet">
+                                <span class="bullet-icon"></span>
+                                <span class="bullet-text"><strong>Real-time thermal analysis</strong> dynamically adjusts to your active workload.</span>
+                            </div>
+                            <div class="tech-bullet">
+                                <span class="bullet-icon"></span>
+                                <span class="bullet-text"><strong>Peak stability</strong> handles intensive games, heavy renders, and demanding tasks.</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Beat 4: Performance & Display (65% - 85%) -->
+                <section class="narrative-block layout-left" id="beat-performance">
+                    <div class="narrative-card">
+                        <h2 class="narrative-category">Visual Presence</h2>
+                        <h1 class="narrative-title text-gradient">Immersive,<br>lifelike visuals.</h1>
+                        <div class="narrative-desc">
+                            <p>A high-refresh-rate display and powerful GPU unlock exceptional detail, depth, and fluid motion in every scene.</p>
+                            <p style="margin-top: 0.8rem;">AI-enhanced rendering restores precision to every scene, so every frame feels incredibly alive.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Beat 5: Reassembly / CTA (85% - 100%) -->
+                <section class="narrative-block layout-center" id="beat-reassembly">
+                    <h2 class="narrative-category">Ready For Action</h2>
+                    <h1 class="narrative-title text-glow text-gradient">Play everything.<br>Fear nothing.</h1>
+                    <div class="narrative-desc" style="max-width: 600px; margin: 0 auto;">
+                        <p style="font-size: 1.2rem; color: #FFFFFF; font-weight: 500; margin-bottom: 0.8rem;">Designed for battle, built to last.</p>
+                        <p>Engineered for gaming, professional studios, and everything in between.</p>
+                    </div>
+                    <div class="cta-group">
+                        <a href="#preorder" class="btn-primary">Experience TUF Gaming</a>
+                        <a href="#specs" class="btn-secondary">See Full Specs</a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- SECTION 2: INTERACTIVE COMPONENT SCRUBBERS & DETAILED SPECS -->
+    <section class="specs-section" id="specs">
+        <div class="specs-container">
+            
+            <header class="section-hdr">
+                <p class="section-category">Engineering Details</p>
+                <h2 class="section-title">Interactive Showcase</h2>
+            </header>
+
+            <!-- Dual Interactive Scrubbing Cards (GPU & Speakers) -->
+            <div class="interactive-grid">
+                
+                <!-- Card 1: NVIDIA GPU -->
+                <article class="scrub-card" id="card-gpu" data-sequence="gpu">
+                    <canvas class="scrub-canvas" id="canvas-gpu"></canvas>
+                    <div class="card-ui">
+                        <div class="card-tag">
+                            <span></span>GPU Core
+                        </div>
+                        <div class="card-scrub-prompt">
+                            ← Drag left/right to disassemble →
+                        </div>
+                        <div class="card-meta">
+                            <h3 class="card-title text-glow">NVIDIA® GeForce RTX™</h3>
+                            <p class="card-desc">Advanced Ada Lovelace architecture with AI Tensor Cores.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Dual Speakers -->
+                <article class="scrub-card" id="card-speakers" data-sequence="speakers">
+                    <canvas class="scrub-canvas" id="canvas-speakers"></canvas>
+                    <div class="card-ui">
+                        <div class="card-tag">
+                            <span></span>Audio Engine
+                        </div>
+                        <div class="card-scrub-prompt">
+                            ← Drag left/right to disassemble →
+                        </div>
+                        <div class="card-meta">
+                            <h3 class="card-title text-glow">Dual Speaker Array</h3>
+                            <p class="card-desc">Hi-Res certified audio driver assemblies with two-way AI noise cancelation.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Battle Station Product Showcase Grid -->
+            <div class="interactive-grid" style="margin-bottom: 6rem;">
+                
+                <!-- Card 1: Battlefield Visuals -->
+                <article class="scrub-card image-showcase-card" style="aspect-ratio: 2 / 3; cursor: default;">
+                    <img src="image2.jpg" alt="ASUS TUF Battlefield Presence" class="showcase-img" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) contrast(1.05); transition: filter 0.5s ease; display: block;"/>
+                    <div class="card-ui">
+                        <div class="card-tag">
+                            <span></span>Combat Tested
+                        </div>
+                        <div class="card-meta">
+                            <h3 class="card-title text-glow">Tactical Presence</h3>
+                            <p class="card-desc">Fitted with a 100% sRGB military grade high-refresh battlefield panel.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Mission-Ready Deployment -->
+                <article class="scrub-card image-showcase-card" style="aspect-ratio: 2 / 3; cursor: default;">
+                    <img src="image3.jpg" alt="ASUS TUF Floating Showcase" class="showcase-img" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; filter: brightness(0.9) contrast(1.05); transition: filter 0.5s ease; display: block;"/>
+                    <div class="card-ui">
+                        <div class="card-tag">
+                            <span></span>Armored Hull
+                        </div>
+                        <div class="card-meta">
+                            <h3 class="card-title text-glow">MIL-STD-810H Armor</h3>
+                            <p class="card-desc">Designed with high-density anti-shock panels and structural keyboard framing.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Interactive Aura RGB Keyboard Customizer -->
+            <div class="specs-table-card keyboard-customizer-card" style="margin-bottom: 6rem;">
+                <div class="kbd-header-row">
+                    <div>
+                        <p class="section-category" style="margin-bottom: 0.2rem;">Aura Core System</p>
+                        <h3 class="table-title" style="margin-bottom: 0.8rem; font-size: 1.8rem;">Interactive RGB Keyboard</h3>
+                        <p style="color: var(--color-text-secondary); font-size: 0.9rem; max-width: 500px; margin-bottom: 1.5rem;">
+                            Customize your tactical input. Experience the military-grade backlit keys with Aura Sync preset modes or design your own signature color profile.
+                        </p>
+                    </div>
+                    <div class="kbd-presets-panel">
+                        <button class="kbd-preset-btn active" data-preset="rainbow">Rainbow Cycle</button>
+                        <button class="kbd-preset-btn" data-preset="breathing">Breathing</button>
+                        <button class="kbd-preset-btn" data-preset="pulse">Tactical Pulse</button>
+                        <button class="kbd-preset-btn" data-preset="custom">Custom Color</button>
+                    </div>
+                </div>
+
+                <div class="keyboard-interactive-area">
+                    <!-- Stylized SVG Keyboard Layout -->
+                    <div class="keyboard-svg-wrapper">
+                        <svg id="keyboard-svg" viewBox="0 0 800 240" width="100%" height="100%">
+                            <!-- Keyboard Chassis -->
+                            <rect x="5" y="5" width="790" height="230" rx="12" fill="#0A0A0C" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
+                            
+                            <!-- Row 1: Esc, F1-F12, Power -->
+                            <g class="kbd-row" data-row="0">
+                                <rect class="kbd-key esc" x="15" y="15" width="35" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f1" x="60" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f2" x="95" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f3" x="130" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f4" x="165" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f5" x="210" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f6" x="245" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f7" x="280" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f8" x="315" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f9" x="360" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f10" x="395" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f11" x="430" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key f12" x="465" y="15" width="30" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key prt" x="510" y="15" width="35" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key del" x="550" y="15" width="35" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key pgup" x="595" y="15" width="35" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key pgdn" x="635" y="15" width="35" height="25" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key power" x="730" y="15" width="55" height="25" rx="3" fill="#BF2A2A" stroke="rgba(255,255,255,0.05)"/>
+                            </g>
+
+                            <!-- Row 2: Tilde, 1-9, 0, Backspace, Home -->
+                            <g class="kbd-row" data-row="1">
+                                <rect class="kbd-key" x="15" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="55" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="95" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="135" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="175" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="215" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="255" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="295" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="335" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="375" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="415" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="455" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="495" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="535" y="55" width="95" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="635" y="55" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="680" y="55" width="45" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="730" y="55" width="55" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                            </g>
+
+                            <!-- Row 3: Tab, QWERTY, Backslash, End -->
+                            <g class="kbd-row" data-row="2">
+                                <rect class="kbd-key" x="15" y="90" width="55" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="75" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="115" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="155" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="195" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="235" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="275" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="315" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="355" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="395" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="435" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="475" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="515" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="555" y="90" width="75" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="635" y="90" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="680" y="90" width="45" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="730" y="90" width="55" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                            </g>
+
+                            <!-- Row 4: Caps, ASDFGHJKL, Enter -->
+                            <g class="kbd-row" data-row="3">
+                                <rect class="kbd-key" x="15" y="125" width="70" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key wasd" x="90" y="125" width="35" height="30" rx="3" fill="var(--color-accent)" stroke="rgba(255,255,255,0.05)" opacity="0.8"/> <!-- A -->
+                                <rect class="kbd-key wasd" x="130" y="125" width="35" height="30" rx="3" fill="var(--color-accent)" stroke="rgba(255,255,255,0.05)" opacity="0.8"/> <!-- S -->
+                                <rect class="kbd-key wasd" x="170" y="125" width="35" height="30" rx="3" fill="var(--color-accent)" stroke="rgba(255,255,255,0.05)" opacity="0.8"/> <!-- D -->
+                                <rect class="kbd-key" x="210" y="125" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="250" y="125" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="290" y="125" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="330" y="125" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="370" y="125" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="410" y="125" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="450" y="125" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="490" y="125" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="530" y="125" width="100" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="635" y="125" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="680" y="125" width="45" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="730" y="125" width="55" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                            </g>
+
+                            <!-- Row 5: Shift, ZXCVBNM, Shift -->
+                            <g class="kbd-row" data-row="4">
+                                <rect class="kbd-key" x="15" y="160" width="95" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="115" y="160" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key wasd" x="155" y="160" width="35" height="30" rx="3" fill="var(--color-accent)" stroke="rgba(255,255,255,0.05)" opacity="0.8"/> <!-- W -->
+                                <rect class="kbd-key" x="195" y="160" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="235" y="160" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="275" y="160" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="315" y="160" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="355" y="160" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="395" y="160" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="435" y="160" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="475" y="160" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="515" y="160" width="115" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="635" y="160" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="680" y="160" width="45" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="730" y="160" width="55" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                            </g>
+
+                            <!-- Row 6: Ctrl, Alt, Space, Alt, Cursors -->
+                            <g class="kbd-row" data-row="5">
+                                <rect class="kbd-key" x="15" y="195" width="45" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="65" y="195" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="105" y="195" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="145" y="195" width="45" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key space-key" x="195" y="195" width="270" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="470" y="195" width="45" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="520" y="195" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="560" y="195" width="70" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="635" y="195" width="35" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="680" y="195" width="45" height="13" rx="2" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="680" y="211" width="45" height="14" rx="2" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                                <rect class="kbd-key" x="730" y="195" width="55" height="30" rx="3" fill="#16161A" stroke="rgba(255,255,255,0.05)"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Custom Spectrum Color Picker Controls -->
+                    <div class="keyboard-controls-panel" id="kbd-color-picker-row" style="display: none;">
+                        <span class="stats-label" style="margin-bottom: 0;">Aura Custom Backlight Color</span>
+                        <div class="kbd-color-picker-container">
+                            <input type="range" id="kbd-hue-slider" min="0" max="360" value="45" class="kbd-spectrum-slider">
+                            <span class="kbd-color-preview" id="kbd-picker-preview" style="background-color: hsl(45, 100%, 50%);"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- High-Fidelity Tactical Game Benchmark Speedometer Dashboard -->
+            <div class="specs-table-card benchmark-card" style="margin-bottom: 6rem;">
+                <p class="section-category" style="margin-bottom: 0.2rem;">Telemetry Validation</p>
+                <h3 class="table-title" style="margin-bottom: 1.5rem; font-size: 1.8rem;">Tactical Game Benchmarks</h3>
+                
+                <div class="benchmark-container-grid">
+                    
+                    <!-- Left Side: Custom Speedometer Circular Gauge -->
+                    <div class="benchmark-gauge-area">
+                        <div class="speedo-wrapper">
+                            <svg class="speedo-svg" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="10"/>
+                                <circle id="gauge-arc" cx="100" cy="100" r="85" fill="none" stroke="var(--color-accent)" stroke-dasharray="534" stroke-dashoffset="360" stroke-width="6" stroke-linecap="round" style="transform: rotate(135deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.8s;"/>
+                                <line id="gauge-needle" x1="100" y1="100" x2="100" y2="30" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" style="transform: rotate(-90deg); transform-origin: 50% 50%; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);"/>
+                                <circle cx="100" cy="100" r="8" fill="#111" stroke="#FFF" stroke-width="2"/>
+                            </svg>
+                            <div class="speedo-text-block">
+                                <span class="speedo-fps-val" id="bench-fps">120</span>
+                                <span class="speedo-fps-lbl">FPS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Game selections and live benchmark outputs -->
+                    <div class="benchmark-stats-area">
+                        <div class="game-presets-row">
+                            <button class="game-btn active" data-game="cyberpunk">Cyberpunk 2077</button>
+                            <button class="game-btn" data-game="alanwake">Alan Wake 2</button>
+                            <button class="game-btn" data-game="valorant">Valorant</button>
+                            <button class="game-btn" data-game="cs2">Counter-Strike 2</button>
+                        </div>
+                        
+                        <div class="benchmark-specs-panel">
+                            <div class="bench-spec-line">
+                                <span class="stats-label">ACTIVE GRAPHICS ENGINE</span>
+                                <span class="bench-value" id="bench-gpu-name">NVIDIA® GeForce RTX™ 4070 Laptop GPU</span>
+                            </div>
+                            <div class="bench-spec-line">
+                                <span class="stats-label">RESOLUTION & QUALITY</span>
+                                <span class="bench-value" id="bench-res">2.5K WQXGA (2560x1600) / ULTRA Preset</span>
+                            </div>
+                            <div class="bench-spec-line-row">
+                                <div class="bench-spec-subcell">
+                                    <span class="stats-label">DLSS SUPER RESOLUTION</span>
+                                    <span class="bench-status-badge active" id="bench-dlss">DLSS ACTIVE</span>
+                                </div>
+                                <div class="bench-spec-subcell">
+                                    <span class="stats-label">NVIDIA DLSS 3.5 RAY RECONSTRUCTION</span>
+                                    <span class="bench-status-badge active" id="bench-rayrecon">ENABLED</span>
+                                </div>
+                                <div class="bench-spec-subcell">
+                                    <span class="stats-label">AI FRAME GENERATION</span>
+                                    <span class="bench-status-badge active" id="bench-framegen">ACTIVE</span>
+                                </div>
+                            </div>
+                            <div class="bench-spec-line">
+                                <span class="stats-label">MILITARY THERMAL EFFICIENCY</span>
+                                <span class="bench-value" id="bench-thermals">48 CFM Airflow / Liquid Metal Optimized VRM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Full Specifications Table -->
+            <div class="specs-table-card">
+                <h3 class="table-title">ASUS TUF Gaming Laptop Specs</h3>
+                
+                <div class="specs-grid">
+                    
+                    <div class="spec-item">
+                        <p class="spec-label">Processor</p>
+                        <p class="spec-value">AMD Ryzen™ 9 8945HS / Intel® Core™ i9-14900HX</p>
+                    </div>
+
+                    <div class="spec-item">
+                        <p class="spec-label">Graphics</p>
+                        <p class="spec-value">NVIDIA® GeForce RTX™ 4070 Laptop GPU (140W Max TGP)</p>
+                    </div>
+
+                    <div class="spec-item">
+                        <p class="spec-label">Memory</p>
+                        <p class="spec-value">Up to 32GB DDR5 Dual-Channel 5600MHz (Upgradable)</p>
+                    </div>
+
+                    <div class="spec-item">
+                        <p class="spec-label">Storage</p>
+                        <p class="spec-value">Up to 2TB PCIe® 4.0 NVMe™ M.2 SSD</p>
+                    </div>
+
+                    <div class="spec-item">
+                        <p class="spec-label">Display</p>
+                        <p class="spec-value">16-inch 2.5K WQXGA 165Hz IPS, 100% sRGB, G-SYNC, MUX Switch</p>
+                    </div>
+
+                    <div class="spec-item">
+                        <p class="spec-label">Cooling System</p>
+                        <p class="spec-value">Dual Arc Flow Fans™, 4 Exhaust Vents, 5 Copper Heatpipes</p>
+                    </div>
+
+                    <div class="spec-item">
+                        <p class="spec-label">Military Grade</p>
+                        <p class="spec-value">MIL-STD-810H Shock, Vibration, Altitude, & Temperature Certified</p>
+                    </div>
+
+                    <div class="spec-item">
+                        <p class="spec-label">Power & Battery</p>
+                        <p class="spec-value">90Wh Li-polymer Battery, 240W Fast Charge Adapter</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 3: PRE-ORDER CTA INTERACTION -->
+    <section class="specs-section preorder-section-bg" id="preorder" style="border-top: 1px solid rgba(255, 255, 255, 0.05); background: radial-gradient(circle at 50% 50%, rgba(var(--color-accent-rgb), 0.03) 0%, rgba(5,5,5,1) 80%); padding: 10rem 4rem; position: relative; overflow: hidden;">
+        <!-- High-tech scanner sweep lines overlaying the pre-order landscape -->
+        <div class="tech-grid" style="opacity: 0.04; z-index: 1;"></div>
+        <div class="specs-container" style="max-width: 1100px; position: relative; z-index: 2;">
+            <div class="preorder-grid">
+                <!-- Left: Pre-Order Configurator Panel -->
+                <div class="narrative-card preorder-glass-panel" style="max-width: 100%; border-color: rgba(var(--color-accent-rgb), 0.2); box-shadow: 0 30px 60px rgba(0,0,0,0.9), 0 0 50px rgba(var(--color-accent-rgb), 0.05); background: rgba(3, 3, 3, 0.65); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);">
+                    <p class="section-category" style="color: var(--color-accent); margin-bottom: 0.8rem;">Deployment Ready</p>
+                    <h2 class="section-title text-glow" style="font-size: 2.6rem; margin-bottom: 1.5rem; letter-spacing: -0.03em; color: #FFFFFF;">Pre-Order Your Arsenal</h2>
+                    <p style="color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 2.5rem; font-size: 1.05rem;">
+                        Arm yourself with military-grade resilience and unrivaled frames. Secure your ASUS TUF Gaming configuration now and receive exclusive tactical equipment.
+                    </p>
+                    <div class="cta-group" style="margin-top: 0;">
+                        <button class="btn-primary" onclick="alert('Configuration added to cart. Pre-orders are locked!')" style="font-size: 0.95rem; padding: 1rem 3.5rem; width: 100%;">Configure & Pre-Order</button>
+                    </div>
+                </div>
+
+                <!-- Right: High-Density Tactical Preview Card -->
+                <div class="scrub-card image-showcase-card" style="aspect-ratio: 4 / 5; cursor: default; width: 100%; max-width: 440px; margin: 0 auto; box-shadow: 0 30px 60px rgba(0,0,0,0.9), 0 0 40px rgba(var(--color-accent-rgb), 0.05);">
+                    <img src="image1.jpg" alt="ASUS TUF Tactical Deployment" class="showcase-img" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) contrast(1.05); display: block;"/>
+                    <div class="card-ui">
+                        <div class="card-tag">
+                            <span></span>Tactical Range
+                        </div>
+                        <div class="card-meta">
+                            <h3 class="card-title text-glow">Orbital Deployment</h3>
+                            <p class="card-desc">Designed to operate under extreme tactical environments and high-velocity stress.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Editorial Footer -->
+    <footer class="premium-footer">
+        <div class="footer-logo">TUF <span>GAMING</span></div>
+        <ul class="footer-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#specs">Specifications</a></li>
+            <li><a href="https://www.asus.com" target="_blank" rel="noopener">ASUS Global</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+        </ul>
+        <p class="footer-copy">
+            &copy; 2026 ASUS Computer International. All rights reserved. "TUF Gaming" is a registered trademark of ASUSTeK Computer Inc.<br>
+            All specifications and claims are subject to change without notice. Real-world performance may vary depending on settings and environment.
+        </p>
+    </footer>
+
+    <!-- Premium Scrollytelling Engine Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>
