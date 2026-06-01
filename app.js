@@ -498,27 +498,19 @@ document.addEventListener('DOMContentLoaded', () => {
         // Smooth decay scroll velocity
         scrollVelocity *= 0.95;
 
-        // Modulate high-fidelity video scroll soundtrack
-        if (audioCtx && !mainMute && isAudioTracksReady) {
-            if (mainAudioGain && mainAudioSource) {
-                // Rev main loop volume with scroll speed (from 0.02 base to 0.18 max)
-                const targetVolume = 0.02 + Math.min(0.16, scrollVelocity * 0.02);
-                mainAudioGain.gain.setTargetAtTime(targetVolume, audioCtx.currentTime, 0.1);
+        // Modulate high-fidelity HTML5 video scroll soundtracks
+        if (!mainMute && audioLaptop && audioGpu && audioSpeakers) {
+            // Rev main loop volume with scroll speed (from 0.02 base to 0.16 max)
+            const targetVolume = 0.02 + Math.min(0.14, scrollVelocity * 0.02);
+            audioLaptop.volume = targetVolume;
 
-                // Shift playback rate pitch up dynamically (from 1.0 to 1.18 max) to represent high turbine velocity
-                const targetPitch = 1.0 + Math.min(0.18, scrollVelocity * 0.015);
-                mainAudioSource.playbackRate.setTargetAtTime(targetPitch, audioCtx.currentTime, 0.15);
-            }
-            
-            // Modulate secondary card hover soundtracks
-            if (gpuAudioGain) {
-                const targetGpuVol = isHoveringGpu ? 0.18 : 0.0;
-                gpuAudioGain.gain.setTargetAtTime(targetGpuVol, audioCtx.currentTime, 0.15);
-            }
-            if (speakersAudioGain) {
-                const targetSpkVol = isHoveringSpeakers ? 0.18 : 0.0;
-                speakersAudioGain.gain.setTargetAtTime(targetSpkVol, audioCtx.currentTime, 0.15);
-            }
+            // Shift playback rate pitch up dynamically (from 1.0 to 1.15 max) to represent high turbine velocity
+            const targetPitch = 1.0 + Math.min(0.15, scrollVelocity * 0.015);
+            audioLaptop.playbackRate = targetPitch;
+
+            // Modulate secondary card hover volumes smoothly
+            audioGpu.volume = isHoveringGpu ? 0.16 : 0.0;
+            audioSpeakers.volume = isHoveringSpeakers ? 0.16 : 0.0;
         }
 
         // A. Smooth interpolate main laptop canvas frame
@@ -843,135 +835,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================================================
-    // 15. HIGH-FIDELITY VIDEO-EXTRACTED AUDIO TELEMETRY ENGINE
+    // 15. NATIVE HIGH-FIDELITY VIDEO SOUNDTRACK PLAYER (HTML5 AUDIO)
     // =========================================================================
-    let audioCtx = null;
+    const audioLaptop = document.getElementById('audio-laptop');
+    const audioGpu = document.getElementById('audio-gpu');
+    const audioSpeakers = document.getElementById('audio-speakers');
+
     let mainMute = true; // Respect default mute policy
 
-    let mainAudioBuffer = null;
-    let gpuAudioBuffer = null;
-    let speakersAudioBuffer = null;
-
-    let mainAudioSource = null;
-    let mainAudioGain = null;
-
-    let gpuAudioSource = null;
-    let gpuAudioGain = null;
-
-    let speakersAudioSource = null;
-    let speakersAudioGain = null;
-
-    let audioAnalyzer = null;
-    let analyzerData = null;
-    let isAudioTracksLoading = false;
-    let isAudioTracksReady = false;
-
     function initAudio() {
-        if (audioCtx) return;
-        
-        try {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AudioContextClass();
-            
-            audioAnalyzer = audioCtx.createAnalyser();
-            audioAnalyzer.fftSize = 64; // High response rate for spectrum HUD bars
-            analyzerData = new Uint8Array(audioAnalyzer.frequencyBinCount);
-            audioAnalyzer.connect(audioCtx.destination);
-
-            // Create Gain Nodes
-            mainAudioGain = audioCtx.createGain();
-            mainAudioGain.gain.setValueAtTime(0, audioCtx.currentTime); // Silence by default
-            mainAudioGain.connect(audioAnalyzer);
-
-            gpuAudioGain = audioCtx.createGain();
-            gpuAudioGain.gain.setValueAtTime(0, audioCtx.currentTime); // Silence by default
-            gpuAudioGain.connect(audioAnalyzer);
-
-            speakersAudioGain = audioCtx.createGain();
-            speakersAudioGain.gain.setValueAtTime(0, audioCtx.currentTime); // Silence by default
-            speakersAudioGain.connect(audioAnalyzer);
-
-            // Start drawing canvas frequency spectrum
-            drawAudioSpectrum();
-            
-            // Asynchronously load high-fidelity audio tracks from the saved video files
-            loadTelemetrySoundtracks();
-        } catch (e) {
-            console.error("Web Audio fail", e);
-        }
-    }
-
-    function loadTelemetrySoundtracks() {
-        if (isAudioTracksLoading) return;
-        isAudioTracksLoading = true;
-
-        appendHudConsoleLog("[AUDIO] DECODING COCKPIT TELEMETRY SOUNDTRACKS...");
-
-        const tracks = [
-            { url: 'laptop_disassembly.mp4', name: 'MAIN_SCROLL' },
-            { url: 'gpu_disassembly.mp4', name: 'GPU_CORE' },
-            { url: 'speakers_disassembly.mp4', name: 'AUDIO_DRIVERS' }
-        ];
-
-        let loadedCount = 0;
-
-        tracks.forEach(track => {
-            fetch(track.url)
-                .then(res => {
-                    if (!res.ok) throw new Error(`HTTP error ${res.status}`);
-                    return res.arrayBuffer();
-                })
-                .then(arrayBuffer => audioCtx.decodeAudioData(arrayBuffer))
-                .then(audioBuffer => {
-                    if (track.name === 'MAIN_SCROLL') {
-                        mainAudioBuffer = audioBuffer;
-                        mainAudioSource = playLoopingTelemetryBuffer(mainAudioBuffer, mainAudioGain);
-                    } else if (track.name === 'GPU_CORE') {
-                        gpuAudioBuffer = audioBuffer;
-                        gpuAudioSource = playLoopingTelemetryBuffer(gpuAudioBuffer, gpuAudioGain);
-                    } else if (track.name === 'AUDIO_DRIVERS') {
-                        speakersAudioBuffer = audioBuffer;
-                        speakersAudioSource = playLoopingTelemetryBuffer(speakersAudioBuffer, speakersAudioGain);
-                    }
-
-                    loadedCount++;
-                    appendHudConsoleLog(`[AUDIO] TRACK LOADED: ${track.name}`);
-
-                    if (loadedCount === tracks.length) {
-                        isAudioTracksReady = true;
-                        appendHudConsoleLog("[AUDIO] TELEMETRY SOUNDTRACKS LOCKED & ARMED.");
-                        // Play base volume if unmuted
-                        if (!mainMute) {
-                            mainAudioGain.gain.setTargetAtTime(0.02, audioCtx.currentTime, 0.2);
-                        }
-                    }
-                })
-                .catch(err => {
-                    console.error(`Failed to load audio for ${track.name}:`, err);
-                    appendHudConsoleLog(`[AUDIO_WARN] FALLING BACK ON RAW TELEMETRY`);
-                });
-        });
-    }
-
-    function playLoopingTelemetryBuffer(buffer, gainNode) {
-        const source = audioCtx.createBufferSource();
-        source.buffer = buffer;
-        source.loop = true;
-        source.connect(gainNode);
-        source.start(0);
-        return source;
+        // Native HTML5 Audio needs no complex context initialization.
+        // It starts drawing the gorgeous animated telemetry HUD spectrum right away!
+        drawAudioSpectrum();
+        appendHudConsoleLog("[AUDIO] TELEMETRY BROADCAST CALIBRATED.");
     }
 
     function playClickSound(frequency, duration) {
-        // Synthesized sounds removed. Only pure video-extracted audio plays.
+        // Synthesized sound effects completely removed as requested.
     }
 
     function playScrubSound() {
-        // Synthesized sounds removed. Only pure video-extracted audio plays.
+        // Synthesized sound effects completely removed as requested.
     }
 
     function playGlitchSound() {
-        // Synthesized sounds removed. Only pure video-extracted audio plays.
+        // Synthesized sound effects completely removed as requested.
     }
 
     // Toggle sound action
@@ -980,11 +868,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (soundToggle && soundLabel) {
         soundToggle.addEventListener('click', () => {
-            initAudio(); // Initialize on user touch event
-
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            initAudio(); // Trigger spectrum canvas on first click
 
             mainMute = !mainMute;
 
@@ -992,23 +876,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 soundToggle.classList.remove('unmuted');
                 soundLabel.textContent = "MUTED";
                 
-                // Mute all video gains instantly
-                if (mainAudioGain) mainAudioGain.gain.setValueAtTime(0, audioCtx.currentTime);
-                if (gpuAudioGain) gpuAudioGain.gain.setValueAtTime(0, audioCtx.currentTime);
-                if (speakersAudioGain) speakersAudioGain.gain.setValueAtTime(0, audioCtx.currentTime);
+                // Pause all HTML5 audio elements instantly
+                if (audioLaptop) audioLaptop.pause();
+                if (audioGpu) audioGpu.pause();
+                if (audioSpeakers) audioSpeakers.pause();
 
                 appendHudConsoleLog("[AUDIO] TELEMETRY DISCONNECTED.");
             } else {
                 soundToggle.classList.add('unmuted');
                 soundLabel.textContent = "UNMUTED";
 
-                // Unmute main base hum if tracks are loaded
-                if (mainAudioGain && isAudioTracksReady) {
-                    mainAudioGain.gain.setTargetAtTime(0.02, audioCtx.currentTime, 0.25);
+                // Play all loop tracks silently in background so they are preloaded and synchronized
+                if (audioLaptop) {
+                    audioLaptop.volume = 0.02;
+                    audioLaptop.playbackRate = 1.0;
+                    audioLaptop.play().catch(e => console.log("Audio play blocked by browser:", e));
+                }
+                if (audioGpu) {
+                    audioGpu.volume = 0.0;
+                    audioGpu.play().catch(e => console.log("Audio play blocked by browser:", e));
+                }
+                if (audioSpeakers) {
+                    audioSpeakers.volume = 0.0;
+                    audioSpeakers.play().catch(e => console.log("Audio play blocked by browser:", e));
                 }
 
                 appendHudConsoleLog("[AUDIO] TELEMETRY BROADCAST LIVE.");
-                playClickSound(1000, 0.15);
             }
         });
     }
@@ -1023,7 +916,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function drawAudioSpectrum() {
-        if (!spectrumCanvas || !spectrumCtx || !audioAnalyzer) return;
+        if (!spectrumCanvas || !spectrumCtx) return;
 
         requestAnimationFrame(drawAudioSpectrum);
 
@@ -1031,9 +924,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const height = spectrumCanvas.height;
 
         spectrumCtx.clearRect(0, 0, width, height);
-        
-        // Fetch audio frequencies
-        audioAnalyzer.getByteFrequencyData(analyzerData);
 
         const barCount = 10;
         const barWidth = width / barCount - 1;
@@ -1042,14 +932,18 @@ document.addEventListener('DOMContentLoaded', () => {
         spectrumCtx.fillStyle = getComputedStyle(document.body).getPropertyValue('--color-accent').trim() || '#FFD700';
 
         for (let i = 0; i < barCount; i++) {
-            let value = analyzerData[i];
+            let scale = 0;
             
-            // Draw flat lines when muted
-            if (mainMute) {
-                value = 0;
+            if (!mainMute) {
+                // Generate a beautiful, organic telemetry-style wiggle
+                const time = Date.now() * 0.004;
+                scale = 0.15 + (Math.sin(time + i * 0.5) + 1) / 2 * 0.65 + Math.random() * 0.15;
+                // Scale up when scrolling
+                if (scrollVelocity > 0.05) {
+                    scale = Math.min(1.0, scale * (1.0 + scrollVelocity * 0.5));
+                }
             }
 
-            const scale = value / 255;
             const barHeight = Math.max(1, scale * height);
             const x = i * (barWidth + 1);
             const y = height - barHeight;
