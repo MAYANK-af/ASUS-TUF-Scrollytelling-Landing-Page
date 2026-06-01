@@ -908,9 +908,9 @@ document.addEventListener('DOMContentLoaded', () => {
         appendHudConsoleLog("[AUDIO] DECODING COCKPIT TELEMETRY SOUNDTRACKS...");
 
         const tracks = [
-            { url: 'Gaming_laptop_disassembled_inter._202605312322.mp4', name: 'MAIN_SCROLL' },
-            { url: 'NVIDIA_GPU_chip_disassembles_202605312152.mp4', name: 'GPU_CORE' },
-            { url: 'Laptop_speakers_disassembling_in._202605312152.mp4', name: 'AUDIO_DRIVERS' }
+            { url: 'laptop_disassembly.mp4', name: 'MAIN_SCROLL' },
+            { url: 'gpu_disassembly.mp4', name: 'GPU_CORE' },
+            { url: 'speakers_disassembly.mp4', name: 'AUDIO_DRIVERS' }
         ];
 
         let loadedCount = 0;
