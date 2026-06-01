@@ -49,6 +49,17 @@ document.addEventListener('DOMContentLoaded', () => {
     
     let lastActiveBeatId = null;
 
+    // Hotspot coordinates mapping relative to the cropped source image coordinate space
+    const HOTSPOT_COORDS = {
+        'hotspot-hinge': { xPct: 0.74, yPct: 0.35 },
+        'hotspot-cooling': { xPct: 0.64, yPct: 0.48 },
+        'hotspot-gpu': { xPct: 0.57, yPct: 0.55 }
+    };
+
+    // Smooth horizontal sliding ratios for scrollytelling canvas LERP
+    let currentShiftRatio = 0;
+    let targetShiftRatio = 0;
+
     // -------------------------------------------------------------------------
     // 3. IMAGE PRELOADER
     // -------------------------------------------------------------------------
@@ -83,9 +94,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 resizeCanvas(canvasSpeakers, ctxSpeakers);
                 
                 // Render initial frames
-                drawFrame(ctxMain, imagesMain[0]);
-                drawFrame(ctxGpu, imagesGpu[0]);
-                drawFrame(ctxSpeakers, imagesSpeakers[0]);
+                drawFrame(ctxMain, imagesMain[0], true);
+                drawFrame(ctxGpu, imagesGpu[0], false);
+                drawFrame(ctxSpeakers, imagesSpeakers[0], false);
                 
                 // Trigger scroll handlers & start animation loop
                 handleScroll();
@@ -155,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.imageSmoothingQuality = 'high';
     }
 
-    function drawFrame(ctx, img) {
+    function drawFrame(ctx, img, applyShift = false) {
         if (!img || !img.complete || img.naturalWidth === 0) return;
         
         const canvas = ctx.canvas;
@@ -185,17 +196,21 @@ document.addEventListener('DOMContentLoaded', () => {
         let renderWidth, renderHeight;
         let renderX, renderY;
 
+        const shift = applyShift ? currentShiftRatio : 0;
+
         if (imageRatio > canvasRatio) {
             // Cropped source is wider than canvas
             renderWidth = width;
             renderHeight = width / imageRatio;
-            renderX = 0;
+            // Shift the product horizontally to clear space for active narrative cards
+            renderX = - (width * shift);
             renderY = (height - renderHeight) / 2;
         } else {
             // Cropped source is taller than canvas
             renderHeight = height;
             renderWidth = height * imageRatio;
-            renderX = (width - renderWidth) / 2;
+            // Shift the product horizontally to clear space for active narrative cards
+            renderX = ((width - renderWidth) / 2) - (width * shift);
             renderY = 0;
         }
 
@@ -203,12 +218,32 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, width, height);
         
-        // Draw the cropped frame centered, completely cropping out edge watermarks
+        // Draw the cropped frame shifted, completely cropping out edge watermarks
         ctx.drawImage(
             img, 
             srcX, srcY, srcWidth, srcHeight, // Source rectangle
             renderX, renderY, renderWidth, renderHeight // Destination rectangle
         );
+
+        // Only update hotspots coordinate mapping for the main showcase canvas
+        if (applyShift) {
+            const dpr = window.devicePixelRatio || 1;
+            Object.keys(HOTSPOT_COORDS).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    const coord = HOTSPOT_COORDS[id];
+                    // Map coordinate to physical pixels
+                    const displayX = renderX + (coord.xPct * renderWidth);
+                    const displayY = renderY + (coord.yPct * renderHeight);
+                    // Convert to CSS logical pixels
+                    const cssX = displayX / dpr;
+                    const cssY = displayY / dpr;
+                    
+                    el.style.left = `${cssX}px`;
+                    el.style.top = `${cssY}px`;
+                }
+            });
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -233,6 +268,37 @@ document.addEventListener('DOMContentLoaded', () => {
         const totalScrollableHeight = rect.height - window.innerHeight;
         const scrollFraction = -rect.top / totalScrollableHeight;
         const progress = Math.max(0, Math.min(1, scrollFraction));
+
+        // Calculate dynamic target shift ratio based on scroll progress to glide the laptop away from active text cards
+        // on desktop screens (> 1024px)
+        if (window.innerWidth > 1024) {
+            if (progress <= 0.15) {
+                targetShiftRatio = 0; // Centered for Intro
+            } else if (progress <= 0.45) {
+                targetShiftRatio = -0.14; // Slide right (Engineering text is on the left)
+            } else if (progress <= 0.70) {
+                targetShiftRatio = 0.18; // Slide left (Cooling text is on the right)
+            } else if (progress <= 0.85) {
+                targetShiftRatio = -0.18; // Slide right (Performance text is on the left)
+            } else {
+                targetShiftRatio = 0; // Centered for Outro/Reassembly
+            }
+        } else if (window.innerWidth > 768) {
+            // Smaller shift on medium screens/tablets
+            if (progress <= 0.15) {
+                targetShiftRatio = 0;
+            } else if (progress <= 0.45) {
+                targetShiftRatio = -0.06;
+            } else if (progress <= 0.70) {
+                targetShiftRatio = 0.08;
+            } else if (progress <= 0.85) {
+                targetShiftRatio = -0.08;
+            } else {
+                targetShiftRatio = 0;
+            }
+        } else {
+            targetShiftRatio = 0; // Perfectly centered on mobile
+        }
 
         // A. Calculate target frame index
         // Frame Index maps as follows:
@@ -513,14 +579,30 @@ document.addEventListener('DOMContentLoaded', () => {
             audioSpeakers.volume = isHoveringSpeakers ? 0.16 : 0.0;
         }
 
-        // A. Smooth interpolate main laptop canvas frame
+        // A. Smooth interpolate main laptop canvas frame and horizontal shift ratio
         const deltaMain = targetFrame - currentFrame;
+        const shiftDelta = targetShiftRatio - currentShiftRatio;
+        
+        let needsRedraw = false;
+        
         if (Math.abs(deltaMain) > 0.01) {
             currentFrame += deltaMain * lerpFactor;
-            
+            needsRedraw = true;
+        } else {
+            currentFrame = targetFrame;
+        }
+        
+        if (Math.abs(shiftDelta) > 0.001) {
+            currentShiftRatio += shiftDelta * lerpFactor;
+            needsRedraw = true;
+        } else {
+            currentShiftRatio = targetShiftRatio;
+        }
+        
+        if (needsRedraw) {
             // Map float frame index safely to preloaded image array
             const frameIndex = Math.min(FRAME_COUNT_MAIN - 1, Math.max(0, Math.round(currentFrame) - 1));
-            drawFrame(ctxMain, imagesMain[frameIndex]);
+            drawFrame(ctxMain, imagesMain[frameIndex], true);
         }
 
         // B. Smooth interpolate secondary GPU scrub canvas
@@ -528,7 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Math.abs(gpuDelta) > 0.05) {
             gpuCurrentFrame += gpuDelta * 0.12; // Slightly snappier transition for scrub card
             const frameIndex = Math.min(FRAME_COUNT_SUB - 1, Math.max(0, Math.round(gpuCurrentFrame)));
-            drawFrame(ctxGpu, imagesGpu[frameIndex]);
+            drawFrame(ctxGpu, imagesGpu[frameIndex], false);
 
             // Granular buzz clicking sounds on card scrubbing
             if (isHoveringGpu && Math.random() < 0.35) {
@@ -541,7 +623,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Math.abs(speakersDelta) > 0.05) {
             speakersCurrentFrame += speakersDelta * 0.12;
             const frameIndex = Math.min(FRAME_COUNT_SUB - 1, Math.max(0, Math.round(speakersCurrentFrame)));
-            drawFrame(ctxSpeakers, imagesSpeakers[frameIndex]);
+            drawFrame(ctxSpeakers, imagesSpeakers[frameIndex], false);
 
             // Granular buzz clicking sounds on card scrubbing
             if (isHoveringSpeakers && Math.random() < 0.35) {
@@ -562,13 +644,13 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Redraw current frames on resize
         const mainIdx = Math.min(imagesMain.length - 1, Math.max(0, Math.round(currentFrame) - 1));
-        drawFrame(ctxMain, imagesMain[mainIdx]);
+        drawFrame(ctxMain, imagesMain[mainIdx], true);
         
         const gpuIdx = Math.min(imagesGpu.length - 1, Math.max(0, Math.round(gpuCurrentFrame)));
-        drawFrame(ctxGpu, imagesGpu[gpuIdx]);
+        drawFrame(ctxGpu, imagesGpu[gpuIdx], false);
         
         const speakersIdx = Math.min(imagesSpeakers.length - 1, Math.max(0, Math.round(speakersCurrentFrame)));
-        drawFrame(ctxSpeakers, imagesSpeakers[speakersIdx]);
+        drawFrame(ctxSpeakers, imagesSpeakers[speakersIdx], false);
     });
 
     // =========================================================================

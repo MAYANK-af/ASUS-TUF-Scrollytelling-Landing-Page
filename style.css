@@ -376,7 +376,7 @@ html, body {
 .narrative-block.layout-left {
     align-items: flex-start;
     left: 6rem;
-    max-width: 580px;
+    max-width: 480px;
     text-align: left;
 }
 
@@ -385,7 +385,7 @@ html, body {
     align-items: flex-start;
     left: auto;
     right: 6rem;
-    max-width: 580px;
+    max-width: 480px;
     text-align: left;
 }
 
