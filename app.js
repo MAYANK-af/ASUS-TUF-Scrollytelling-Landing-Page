@@ -167,10 +167,16 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
 
-        // Crop the bottom 45px of the source image to completely remove the "Veo" watermark
-        const cropBottom = 45;
-        const srcWidth = img.width;
-        const srcHeight = img.height - cropBottom;
+        // Edge Crop: Crop 60px from left/right/top and 80px from bottom to completely hide corner Gemini/Veo watermarks
+        const cropLeft = 60;
+        const cropRight = 60;
+        const cropTop = 60;
+        const cropBottom = 80;
+
+        const srcX = cropLeft;
+        const srcY = cropTop;
+        const srcWidth = img.width - (cropLeft + cropRight);
+        const srcHeight = img.height - (cropTop + cropBottom);
 
         // Perform "contain" calculations based on the cropped source
         const imageRatio = srcWidth / srcHeight;
@@ -197,10 +203,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, width, height);
         
-        // Draw the cropped frame centered
+        // Draw the cropped frame centered, completely cropping out edge watermarks
         ctx.drawImage(
             img, 
-            0, 0, srcWidth, srcHeight, // Source rectangle (crops the bottom watermark)
+            srcX, srcY, srcWidth, srcHeight, // Source rectangle
             renderX, renderY, renderWidth, renderHeight // Destination rectangle
         );
     }
@@ -492,15 +498,27 @@ document.addEventListener('DOMContentLoaded', () => {
         // Smooth decay scroll velocity
         scrollVelocity *= 0.95;
 
-        // Modulate synth bandpass cutoff frequency and base pitch sweep
-        if (audioCtx && !mainMute && continuousFilter && continuousOsc) {
-            const minFreq = 160;
-            const maxFreq = 680;
-            const targetCutoff = minFreq + Math.min(maxFreq - minFreq, scrollVelocity * 8);
-            continuousFilter.frequency.setTargetAtTime(targetCutoff, audioCtx.currentTime, 0.08);
+        // Modulate high-fidelity video scroll soundtrack
+        if (audioCtx && !mainMute && isAudioTracksReady) {
+            if (mainAudioGain && mainAudioSource) {
+                // Rev main loop volume with scroll speed (from 0.02 base to 0.18 max)
+                const targetVolume = 0.02 + Math.min(0.16, scrollVelocity * 0.02);
+                mainAudioGain.gain.setTargetAtTime(targetVolume, audioCtx.currentTime, 0.1);
 
-            const pitchShift = 65 + Math.min(45, scrollVelocity * 0.5);
-            continuousOsc.frequency.setTargetAtTime(pitchShift, audioCtx.currentTime, 0.1);
+                // Shift playback rate pitch up dynamically (from 1.0 to 1.18 max) to represent high turbine velocity
+                const targetPitch = 1.0 + Math.min(0.18, scrollVelocity * 0.015);
+                mainAudioSource.playbackRate.setTargetAtTime(targetPitch, audioCtx.currentTime, 0.15);
+            }
+            
+            // Modulate secondary card hover soundtracks
+            if (gpuAudioGain) {
+                const targetGpuVol = isHoveringGpu ? 0.18 : 0.0;
+                gpuAudioGain.gain.setTargetAtTime(targetGpuVol, audioCtx.currentTime, 0.15);
+            }
+            if (speakersAudioGain) {
+                const targetSpkVol = isHoveringSpeakers ? 0.18 : 0.0;
+                speakersAudioGain.gain.setTargetAtTime(targetSpkVol, audioCtx.currentTime, 0.15);
+            }
         }
 
         // A. Smooth interpolate main laptop canvas frame
@@ -825,21 +843,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================================================
-    // 15. NATIVE PROGRAMMATIC WEB AUDIO SYNTHESIZER
+    // 15. HIGH-FIDELITY VIDEO-EXTRACTED AUDIO TELEMETRY ENGINE
     // =========================================================================
     let audioCtx = null;
     let mainMute = true; // Respect default mute policy
 
-    let continuousOsc = null;
-    let continuousGain = null;
-    let continuousFilter = null;
+    let mainAudioBuffer = null;
+    let gpuAudioBuffer = null;
+    let speakersAudioBuffer = null;
 
-    let noiseSource = null;
-    let noiseFilter = null;
-    let noiseGain = null;
+    let mainAudioSource = null;
+    let mainAudioGain = null;
+
+    let gpuAudioSource = null;
+    let gpuAudioGain = null;
+
+    let speakersAudioSource = null;
+    let speakersAudioGain = null;
 
     let audioAnalyzer = null;
     let analyzerData = null;
+    let isAudioTracksLoading = false;
+    let isAudioTracksReady = false;
 
     function initAudio() {
         if (audioCtx) return;
@@ -851,62 +876,90 @@ document.addEventListener('DOMContentLoaded', () => {
             audioAnalyzer = audioCtx.createAnalyser();
             audioAnalyzer.fftSize = 64; // High response rate for spectrum HUD bars
             analyzerData = new Uint8Array(audioAnalyzer.frequencyBinCount);
-
-            // A. Deep Space Rumble Engine (triangle low rumble)
-            continuousOsc = audioCtx.createOscillator();
-            continuousGain = audioCtx.createGain();
-            continuousFilter = audioCtx.createBiquadFilter();
-
-            continuousOsc.type = 'triangle';
-            continuousOsc.frequency.setValueAtTime(65, audioCtx.currentTime); // 65Hz C2 deep tone
-
-            continuousFilter.type = 'bandpass';
-            continuousFilter.Q.setValueAtTime(8, audioCtx.currentTime);
-            continuousFilter.frequency.setValueAtTime(200, audioCtx.currentTime);
-
-            continuousGain.gain.setValueAtTime(mainMute ? 0 : 0.08, audioCtx.currentTime);
-
-            // Connect continuous paths
-            continuousOsc.connect(continuousFilter);
-            continuousFilter.connect(continuousGain);
-            continuousGain.connect(audioAnalyzer);
             audioAnalyzer.connect(audioCtx.destination);
 
-            continuousOsc.start(0);
+            // Create Gain Nodes
+            mainAudioGain = audioCtx.createGain();
+            mainAudioGain.gain.setValueAtTime(0, audioCtx.currentTime); // Silence by default
+            mainAudioGain.connect(audioAnalyzer);
 
-            // B. Turbine Airflow Noise Synthesizer (white noise bandpass sweep)
-            const bufferSize = audioCtx.sampleRate * 2; // 2 seconds of noise
-            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-            const output = noiseBuffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) {
-                output[i] = Math.random() * 2 - 1; // White noise random signal
-            }
+            gpuAudioGain = audioCtx.createGain();
+            gpuAudioGain.gain.setValueAtTime(0, audioCtx.currentTime); // Silence by default
+            gpuAudioGain.connect(audioAnalyzer);
 
-            noiseSource = audioCtx.createBufferSource();
-            noiseSource.buffer = noiseBuffer;
-            noiseSource.loop = true;
-
-            noiseFilter = audioCtx.createBiquadFilter();
-            noiseFilter.type = 'bandpass';
-            noiseFilter.Q.setValueAtTime(2.2, audioCtx.currentTime); // resonant bandpass Q
-            noiseFilter.frequency.setValueAtTime(350, audioCtx.currentTime); // Low turbine airflow base
-
-            noiseGain = audioCtx.createGain();
-            noiseGain.gain.setValueAtTime(0, audioCtx.currentTime); // Silent by default
-
-            // Connect paths
-            noiseSource.connect(noiseFilter);
-            noiseFilter.connect(noiseGain);
-            noiseGain.connect(audioAnalyzer);
-
-            noiseSource.start(0);
+            speakersAudioGain = audioCtx.createGain();
+            speakersAudioGain.gain.setValueAtTime(0, audioCtx.currentTime); // Silence by default
+            speakersAudioGain.connect(audioAnalyzer);
 
             // Start drawing canvas frequency spectrum
             drawAudioSpectrum();
-            appendHudConsoleLog("[AUDIO] TELEMETRY SYNTH ENGINE CALIBRATED.");
+            
+            // Asynchronously load high-fidelity audio tracks from the saved video files
+            loadTelemetrySoundtracks();
         } catch (e) {
             console.error("Web Audio fail", e);
         }
+    }
+
+    function loadTelemetrySoundtracks() {
+        if (isAudioTracksLoading) return;
+        isAudioTracksLoading = true;
+
+        appendHudConsoleLog("[AUDIO] DECODING COCKPIT TELEMETRY SOUNDTRACKS...");
+
+        const tracks = [
+            { url: 'Gaming_laptop_disassembled_inter._202605312322.mp4', name: 'MAIN_SCROLL' },
+            { url: 'NVIDIA_GPU_chip_disassembles_202605312152.mp4', name: 'GPU_CORE' },
+            { url: 'Laptop_speakers_disassembling_in._202605312152.mp4', name: 'AUDIO_DRIVERS' }
+        ];
+
+        let loadedCount = 0;
+
+        tracks.forEach(track => {
+            fetch(track.url)
+                .then(res => {
+                    if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+                    return res.arrayBuffer();
+                })
+                .then(arrayBuffer => audioCtx.decodeAudioData(arrayBuffer))
+                .then(audioBuffer => {
+                    if (track.name === 'MAIN_SCROLL') {
+                        mainAudioBuffer = audioBuffer;
+                        mainAudioSource = playLoopingTelemetryBuffer(mainAudioBuffer, mainAudioGain);
+                    } else if (track.name === 'GPU_CORE') {
+                        gpuAudioBuffer = audioBuffer;
+                        gpuAudioSource = playLoopingTelemetryBuffer(gpuAudioBuffer, gpuAudioGain);
+                    } else if (track.name === 'AUDIO_DRIVERS') {
+                        speakersAudioBuffer = audioBuffer;
+                        speakersAudioSource = playLoopingTelemetryBuffer(speakersAudioBuffer, speakersAudioGain);
+                    }
+
+                    loadedCount++;
+                    appendHudConsoleLog(`[AUDIO] TRACK LOADED: ${track.name}`);
+
+                    if (loadedCount === tracks.length) {
+                        isAudioTracksReady = true;
+                        appendHudConsoleLog("[AUDIO] TELEMETRY SOUNDTRACKS LOCKED & ARMED.");
+                        // Play base volume if unmuted
+                        if (!mainMute) {
+                            mainAudioGain.gain.setTargetAtTime(0.02, audioCtx.currentTime, 0.2);
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.error(`Failed to load audio for ${track.name}:`, err);
+                    appendHudConsoleLog(`[AUDIO_WARN] FALLING BACK ON RAW TELEMETRY`);
+                });
+        });
+    }
+
+    function playLoopingTelemetryBuffer(buffer, gainNode) {
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        source.connect(gainNode);
+        source.start(0);
+        return source;
     }
 
     function playClickSound(frequency, duration) {
@@ -979,21 +1032,23 @@ document.addEventListener('DOMContentLoaded', () => {
             if (mainMute) {
                 soundToggle.classList.remove('unmuted');
                 soundLabel.textContent = "MUTED";
-                if (continuousGain) {
-                    continuousGain.gain.setValueAtTime(0, audioCtx.currentTime);
-                }
-                if (noiseGain) {
-                    noiseGain.gain.setValueAtTime(0, audioCtx.currentTime);
-                }
-                appendHudConsoleLog("[AUDIO] TELEMETRY SYNTH DISCONNECTED.");
+                
+                // Mute all video gains instantly
+                if (mainAudioGain) mainAudioGain.gain.setValueAtTime(0, audioCtx.currentTime);
+                if (gpuAudioGain) gpuAudioGain.gain.setValueAtTime(0, audioCtx.currentTime);
+                if (speakersAudioGain) speakersAudioGain.gain.setValueAtTime(0, audioCtx.currentTime);
+
+                appendHudConsoleLog("[AUDIO] TELEMETRY DISCONNECTED.");
             } else {
                 soundToggle.classList.add('unmuted');
                 soundLabel.textContent = "UNMUTED";
-                if (continuousGain) {
-                    continuousGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+
+                // Unmute main base hum if tracks are loaded
+                if (mainAudioGain && isAudioTracksReady) {
+                    mainAudioGain.gain.setTargetAtTime(0.02, audioCtx.currentTime, 0.25);
                 }
-                // noiseGain is driven dynamically by scroll velocity, no need to force preset value here
-                appendHudConsoleLog("[AUDIO] SYNTH ENGINE LIVE.");
+
+                appendHudConsoleLog("[AUDIO] TELEMETRY BROADCAST LIVE.");
                 playClickSound(1000, 0.15);
             }
         });
@@ -1339,25 +1394,5 @@ document.addEventListener('DOMContentLoaded', () => {
     
     setupCardParallaxTilt();
 
-    // =========================================================================
-    // 21. TURBINE FLOW SCROLL AUDIO SYNTHESIS VELOCITY MODULATION
-    // =========================================================================
-    function updateTurbineAudioScroll() {
-        if (audioCtx && !mainMute && noiseGain && noiseFilter) {
-            // Rev turbine volume with scroll velocity
-            const targetNoiseGain = Math.min(0.045, scrollVelocity * 0.004);
-            noiseGain.gain.setTargetAtTime(targetNoiseGain, audioCtx.currentTime, 0.15);
-
-            // Shift bandpass cutoff frequency upwards (from 350Hz to 1250Hz) to represent fan speed whines
-            const targetNoiseCutoff = 350 + Math.min(900, scrollVelocity * 10);
-            noiseFilter.frequency.setTargetAtTime(targetNoiseCutoff, audioCtx.currentTime, 0.15);
-        }
-    }
-
-    // Connect this updater block to the animate render loop
-    const originalAnimate = animate;
-    animate = function() {
-        originalAnimate();
-        updateTurbineAudioScroll();
-    };
+    // Web Audio scroll modulation is now handled directly inside the main animate() physics loop.
 });
